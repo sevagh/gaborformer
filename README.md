@@ -32,7 +32,7 @@ Weights download automatically from [Hugging Face](https://huggingface.co/sevagh
 
 Gaborformer has the highest average cSDR in the [MUSDB18-HQ-only comparison](docs/results.md#a-trained-on-musdb18-hq-only): **+1.05 dB over DiCoSe** and **+1.44 dB over BS-RoFormer L=9**. It is **0.53 dB below the SDX'23-winning BS-RoFormer**, which used 450 additional training songs and 50 additional validation songs.
 
-Scores are **cSDR in dB (higher is better)** on the 50-track MUSDB18-HQ test set. Competitor scores come from the cited public benchmark tables; training splits and evaluation implementations differ.
+Tables A and B report **cSDR in dB (higher is better)** on the 50-track MUSDB18-HQ test set. Competitor scores are published results, except BS-RoFormer-SW, which we evaluated ourselves.
 
 Parameter counts describe the complete system unless noted; `×` denotes separate stem models.
 
@@ -52,23 +52,21 @@ Parameter counts describe the complete system unless noted; `×` denotes separat
 
 § The L=9 source reports 82.8M parameters without an explicit combined four-stem system count.
 
-### B. Systems trained with extra data
+### B. Additional or undisclosed training data
 
 | System | Parameters | Training data | Avg | Vocals | Drums | Bass | Other |
 |---|---:|---|---:|---:|---:|---:|---:|
 | [BS-RoFormer L=12, SDX'23 winner][bsrf] | 3 × 93.4M | HQ + 450 train / 50 validation | 11.99 | 12.72 | 12.91 | 13.32 | 9.01 |
+| [BS-RoFormer-SW](tests/results/bs-roformer-sw.json) | 174.7M | Not disclosed | 11.80 | 11.98 | 13.28 | 12.24 | 9.72 |
 | *Gaborformer* | *266.6M* | *86 HQ songs only* | *11.46* | *12.05* | *12.18* | *12.27* | *9.34* |
 | [Moises-Light + MoisesDB][moises-extra] | 4 × 5M | 86 HQ + 235 MoisesDB | 10.31 | 11.10 | 11.10 | 10.77 | 8.28 |
 | [SCNet-large + MoisesDB][scnet] | 41.2M | 100 HQ + 235 MoisesDB | 9.92 | 11.10 | 11.23 | 9.86 | 7.51 |
-| [BS-Locoformer Large + MixIT][mixit] | Not reported | 86 HQ + ~890 h unlabeled FMA | 9.90 | 10.39 | 10.96 | 10.21 | 8.06 |
 
-[Full results](docs/results.md) include evaluation settings, source details, and our measured head-to-head with BS-RoFormer-SW.
+For BS-RoFormer-SW, guitar and piano are summed into “other.” [Evaluation details and sources](docs/results.md).
 
 ### C. 6-stem model (`gaborformer-6s`)
 
-The same `512×16` multi-resolution NSGT architecture is also available in a **6-stem variant** (**347.7M parameters**, **696 MB** FP16) separating **vocals, drums, bass, guitar, piano, and other**. It is warm-started from the 4-stem checkpoint and trained on MUSDB18-HQ, MoisesDB (training split), MedleyDB, and additional multitrack and solo-instrument corpora.
-
-We evaluated all three systems below on a **30-track artist-disjoint held-out MoisesDB test split** using **whole-track uSDR in dB** (averaged over tracks where each stem is present). These scores use a different metric and dataset from tables A and B; [evaluation details and per-track results](docs/results.md#6-stem-evaluation-moisesdb-30) are included.
+**MoisesDB-30 · whole-track uSDR (dB, higher is better).** All three systems were evaluated by us on the same 30 held-out tracks, averaging each stem over tracks where it is present. [Training, evaluation, and per-track results](docs/results.md#6-stem-evaluation-moisesdb-30).
 
 | System | Parameters | Avg | Vocals | Drums | Bass | Guitar | Piano | Other |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -76,7 +74,7 @@ We evaluated all three systems below on a **30-track artist-disjoint held-out Mo
 | **Gaborformer 6-stem** | **347.7M** | **8.76** | **11.85** | **14.22** | 12.90 | 6.84 | 4.14 | 2.61 |
 | `htdemucs_6s` | 27.4M | 6.06 | 9.09 | 11.19 | 10.34 | 4.05 | 1.42 | 0.25 |
 
-Gaborformer 6-stem outperforms `htdemucs_6s` by **+2.71 dB** overall, beats BS-RoFormer-SW on vocals (**+0.32 dB**) and drums (**+0.30 dB**), and matches its summed harmonic fold (`guitar + piano + other`: 9.25 vs. 9.26 dB), while trailing BS-RoFormer-SW on guitar, piano, and other.
+The 6-stem model uses additional training data and has **696 MB** FP16 weights.
 
 ```bash
 gaborformer song.wav --model 6s --out separated-6s
@@ -105,7 +103,6 @@ Code: [MIT](LICENSE). Pretrained weights: [non-commercial use only](weights/LICE
 [moises-extra]: https://arxiv.org/html/2510.06785v1#S5.T5
 [sfc]: https://arxiv.org/html/2602.08671#S5.T1.9.1
 [scnet]: https://arxiv.org/html/2401.13276#S4.T2.1
-[mixit]: https://arxiv.org/html/2505.07631v1#S4.T1.2.1
 [xumx-paper]: https://arxiv.org/abs/2112.05509
 [nsgt-paper]: https://doi.org/10.1016/j.cam.2011.09.011
 [slicq-paper]: https://doi.org/10.1109/TASL.2012.2234114

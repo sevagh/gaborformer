@@ -4,7 +4,7 @@
 
 Scores are **cSDR in dB, higher is better**, on the 50-track MUSDB18-HQ test set. Gaborformer uses BSSEval v4, taking the median over 1-second windows within each track, then the median over tracks for each stem. The overall score is the mean of the four stem scores. Per-track scores are included for the [default CLI](../tests/results/gaborformer-default.json) and the [original FP32-checkpoint evaluation](../tests/results/gaborformer.json).
 
-Tables A and B show five entries per comparison, ordered by average cSDR. **Their competitor scores come from the cited public benchmark tables.** Training splits, evaluation implementations, and compute budgets differ across sources. Parameter counts describe the complete four-stem system unless qualified; `4 ×` denotes separate models for the four stems. Sources checked: November 2026.
+Tables A and B show five entries per comparison, ordered by average cSDR. **Competitor scores come from the cited public benchmark tables, except BS-RoFormer-SW, which we evaluated ourselves.** Training splits, evaluation implementations, and compute budgets differ across sources. Parameter counts describe the complete four-stem system unless qualified; `4 ×` denotes separate models for the four stems. Published sources checked: November 2026.
 
 Gaborformer's leaderboard scores were measured with FP32-stored weights, BF16 autocast, 8-second chunks, 50% overlap, and batch size 8. The default 533 MB FP16 download reproduces all five scores at the reported two-decimal precision; see [released-checkpoint validation](#released-checkpoint-validation).
 
@@ -26,19 +26,19 @@ Gaborformer's leaderboard scores were measured with FP32-stored weights, BF16 au
 
 Gaborformer leads this comparison on the average and on all four stems. The average margin over DiCoSe is **1.05 dB**; the **0.03 dB** drum margin should be read as essentially tied. Published averages are retained as reported, including small inconsistencies with the arithmetic mean of rounded stem scores.
 
-## B. Systems trained with extra data
+## B. Additional or undisclosed training data
 
 These systems are evaluated on the same test benchmark. Gaborformer is repeated in italics to show its position using only the 86 training songs.
 
 | System | Parameters | Training data | Avg | Vocals | Drums | Bass | Other |
 |---|---:|---|---:|---:|---:|---:|---:|
 | [BS-RoFormer L=12, SDX'23 winner][bsrf] | 3 × 93.4M | HQ + 450 train / 50 validation | 11.99 | 12.72 | 12.91 | 13.32 | 9.01 |
+| [BS-RoFormer-SW](../tests/results/bs-roformer-sw.json) | 174.7M | Not disclosed | 11.80 | 11.98 | 13.28 | 12.24 | 9.72 |
 | *Gaborformer* | *266.6M* | *86 HQ songs only* | *11.46* | *12.05* | *12.18* | *12.27* | *9.34* |
 | [Moises-Light + MoisesDB][moises-extra] | 4 × 5M | 86 HQ + 235 MoisesDB | 10.31 | 11.10 | 11.10 | 10.77 | 8.28 |
 | [SCNet-large + MoisesDB][scnet] | 41.2M | 100 HQ + 235 MoisesDB | 9.92 | 11.10 | 11.23 | 9.86 | 7.51 |
-| [BS-Locoformer Large + MixIT][mixit] | Not reported | 86 HQ + ~890 h unlabeled FMA | 9.90 | 10.39 | 10.96 | 10.21 | 8.06 |
 
-The SDX'23 system uses three stem-specific models and obtains “other” by subtraction. The Moises-Light + MoisesDB average is calculated from its four published stem scores.
+The SDX'23 system uses three stem-specific models and obtains “other” by subtraction. BS-RoFormer-SW's scores are from our [head-to-head evaluation](#head-to-head-with-bs-roformer-sw), with guitar and piano summed into “other”; its training data are not fully disclosed. The Moises-Light + MoisesDB average is calculated from its four published stem scores.
 
 Whole-track SDR and cSDR are different metrics. For example, [SCNet XL IHF's 10.08 whole-track SDR][msst] is not ranked against cSDR here.
 
@@ -93,5 +93,4 @@ Gaborformer 6-stem was evaluated with BF16 autocast, 8-second chunks, 50% overla
 [moises-extra]: https://arxiv.org/html/2510.06785v1#S5.T5
 [sfc]: https://arxiv.org/html/2602.08671#S5.T1.9.1
 [scnet]: https://arxiv.org/html/2401.13276#S4.T2.1
-[mixit]: https://arxiv.org/html/2505.07631v1#S4.T1.2.1
 [msst]: https://github.com/ZFTurbo/Music-Source-Separation-Training/blob/main/docs/pretrained_models.md
