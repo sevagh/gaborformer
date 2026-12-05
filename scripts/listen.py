@@ -62,7 +62,10 @@ def worker(args):
         from gaborformer.separate import load_model, separate
         model, _ = load_model(path, device)
         result = separate(model, mix.to(device), batch_size=args.batch_size, precision=args.precision)
-        stems = dict(zip(STEMS, result.cpu().numpy()))
+        stems = dict(zip(model.stems, result.cpu().numpy()))
+        if model.n_stems == 6:
+            stems = competitors.sw_four_stems(stems)
+            metadata["stem_mapping"] = {"other": ["other", "guitar", "piano"]}
         metadata.update(precision=args.precision if device.type == "cuda" else "fp32",
                         chunk_samples=model.length, overlap=0.5, batch_size=args.batch_size)
     elif name == "dicose":

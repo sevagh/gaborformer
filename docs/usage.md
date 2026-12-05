@@ -30,13 +30,13 @@ For private checkpoints, authenticate with `hf auth login` using an account with
 
 ## 6-stem model
 
-The 6-stem checkpoint (`gaborformer-6s`, 347.7M parameters, 696 MB FP16) uses the same CLI and writes six 44.1 kHz stereo 32-bit float WAVs (`vocals.wav`, `drums.wav`, `bass.wav`, `guitar.wav`, `piano.wav`, `other.wav`). Stem count and names are detected automatically from checkpoint metadata:
+The 6-stem checkpoint (`gaborformer-6s`, 347.7M parameters, 696 MB FP16) uses the same CLI and writes six 44.1 kHz stereo 32-bit float WAVs (`vocals.wav`, `drums.wav`, `bass.wav`, `guitar.wav`, `piano.wav`, `other.wav`). Download and checksum verification are automatic:
 
 ```bash
-gaborformer song.wav --weights weights/gaborformer-6s-fp16.safetensors --out separated
+gaborformer song.wav --model 6s --out separated-6s
 ```
 
-Once the 6-stem release is uploaded and pinned on Hugging Face, `--model 6s` will download and verify it automatically. On the same RTX 3090 (BF16, 50% overlap, batch size 8), steady-state inference on a 210-second track takes **16.3 s without compilation** (12.9× real-time), nearly matching the 4-stem model because the transformer trunk dominates compute.
+Use `--offline` after the first download, or pass `--weights weights/gaborformer-6s-fp16.safetensors` to load a local checkpoint. Stem count and names are detected from checkpoint metadata. On the same RTX 3090 (BF16, 50% overlap, batch size 8), steady-state inference on a 210-second track takes **16.3 s without compilation** (12.9× real-time), nearly matching the 4-stem model because the transformer trunk dominates compute.
 
 ## Audio formats and output
 

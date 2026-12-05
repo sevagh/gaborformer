@@ -12,17 +12,17 @@ Download the checkpoints from [Hugging Face](https://huggingface.co/sevagh/gabor
 
 ## 6-stem (vocals, drums, bass, guitar, piano, other)
 
-| File | Size | Status |
+| File | Size | Hugging Face |
 |---|---:|---|
-| `gaborformer-6s-fp16.safetensors` | 696 MB | Staged locally (pending Hugging Face upload) |
-| `gaborformer-6s-fp32.safetensors` | 1.39 GB | Staged locally (pending Hugging Face upload) |
-| `gaborformer-6s.pt` | 1.39 GB | Staged locally (pending Hugging Face upload) |
+| `gaborformer-6s-fp16.safetensors` | 696 MB | [Download](https://huggingface.co/sevagh/gaborformer/resolve/v1.1.0/gaborformer-6s-fp16.safetensors) |
+| `gaborformer-6s-fp32.safetensors` | 1.39 GB | [Download](https://huggingface.co/sevagh/gaborformer/resolve/v1.1.0/gaborformer-6s-fp32.safetensors) |
+| `gaborformer-6s.pt` | 1.39 GB | [Download](https://huggingface.co/sevagh/gaborformer/resolve/v1.1.0/gaborformer-6s.pt) |
 
 Use FP16 for inference, or FP32 / `.pt` for further training. Verify downloads against [SHA256SUMS](SHA256SUMS). All weights use the [non-commercial license](LICENSE).
 
-The CLI downloads the 4-stem checkpoint from Hugging Face by default, and detects 4-stem vs. 6-stem checkpoints automatically from metadata when passed with `--weights`:
+The CLI downloads the 4-stem checkpoint by default; `--model 6s` selects the 6-stem checkpoint. Local checkpoints are detected automatically from metadata when passed with `--weights`:
 
 ```bash
-gaborformer song.wav --weights weights/gaborformer-fp16.safetensors
-gaborformer song.wav --weights weights/gaborformer-6s-fp16.safetensors
+gaborformer song.wav --out separated
+gaborformer song.wav --model 6s --out separated-6s
 ```

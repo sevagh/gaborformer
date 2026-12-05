@@ -30,7 +30,7 @@ separated/<track>/
 └── bs-roformer-sw/
 ```
 
-All models receive the same resampled 44.1 kHz stereo input, with no additional loudness normalization. SW's guitar and piano outputs are added to “other.” **SW is not the SDX'23-winning checkpoint in [leaderboard B](results.md#b-systems-trained-with-extra-data).** DiCoSe uses the authors' one-step consistency refiner with 11-second chunks and 50% overlap; this listening runner does not reproduce the leaderboard evaluation protocol.
+All models receive the same resampled 44.1 kHz stereo input, with no additional loudness normalization. SW's guitar and piano outputs are added to “other.” A local Gaborformer 6-stem checkpoint passed with `--weights` is folded the same way for this four-stem listening comparison; use the [native CLI](usage.md#6-stem-model) to retain all six outputs. **SW is not the SDX'23-winning checkpoint in [leaderboard B](results.md#b-systems-trained-with-extra-data).** DiCoSe uses the authors' one-step consistency refiner with 11-second chunks and 50% overlap; this listening runner does not reproduce the leaderboard evaluation protocol.
 
 ## Downloading and caching weights
 

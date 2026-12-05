@@ -20,8 +20,8 @@ WEIGHTS = {
         "sha256": "56773c619854e6edc29691270cdea7cd3bc6c7ae26c36f1655e8268a5ada72bb",
     },
 }
-# Pin 6-stem downloads after uploading the 6-stem release to Hugging Face.
-REVISION_6S = None
+# Pin 6-stem downloads to the immutable v1.1.0 model commit.
+REVISION_6S = "615b26c7c63d60cc6fb3c1b5341d1a2665b1ba38"
 WEIGHTS_6S = {
     "fp16": {
         "filename": "gaborformer-6s-fp16.safetensors",

@@ -10,7 +10,7 @@ Gaborformer is a **music stem separation model** released by [sevagh](https://gi
 
 Gaborformer revisits NSGT-based spectral masking for music source separation, a revisit of my older project [xumx-sliCQ](https://github.com/sevagh/xumx-sliCQ) ([Hanssian, 2021][xumx-paper]). It combines an invertible, multi-resolution **nonstationary Gabor transform** ([Balazs et al., 2011][nsgt-paper]; [Holighaus et al., 2013][slicq-paper]) with a **BS-RoFormer-style network** ([Lu et al., 2024][bsrf-paper]), building on [Phil Wang's PyTorch implementation][lucidrains]. Trained exclusively on the standard **86-track training subset of MUSDB18-HQ**, a single model separates **vocals, drums, bass, and other** and achieves **11.46 dB average cSDR** on the **50-track test set**.
 
-The model has **266.6M parameters** and **533 MB** FP16 weights. Inference code, training code, and per-track evaluation results are included.
+The 4-stem model has **266.6M parameters** and **533 MB** FP16 weights. Inference code, training code, and per-track evaluation results are included. A [6-stem model](#c-6-stem-model-gaborformer-6s) is also available.
 
 ## Quickstart
 
@@ -68,7 +68,7 @@ Parameter counts describe the complete system unless noted; `×` denotes separat
 
 The same `512×16` multi-resolution NSGT architecture is also available in a **6-stem variant** (**347.7M parameters**, **696 MB** FP16) separating **vocals, drums, bass, guitar, piano, and other**. It is warm-started from the 4-stem checkpoint and trained on MUSDB18-HQ, MoisesDB (training split), MedleyDB, and additional multitrack and solo-instrument corpora.
 
-Scores are **whole-track uSDR in dB** on a **30-track artist-disjoint held-out MoisesDB test split** (averaged over tracks where each stem is present); per-track scores are in [gaborformer-6s-moisesdb.json](tests/results/gaborformer-6s-moisesdb.json).
+We evaluated all three systems below on a **30-track artist-disjoint held-out MoisesDB test split** using **whole-track uSDR in dB** (averaged over tracks where each stem is present). These scores use a different metric and dataset from tables A and B; [evaluation details and per-track results](docs/results.md#6-stem-evaluation-moisesdb-30) are included.
 
 | System | Parameters | Avg | Vocals | Drums | Bass | Guitar | Piano | Other |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -76,11 +76,15 @@ Scores are **whole-track uSDR in dB** on a **30-track artist-disjoint held-out M
 | **Gaborformer 6-stem** | **347.7M** | **8.76** | **11.85** | **14.22** | 12.90 | 6.84 | 4.14 | 2.61 |
 | `htdemucs_6s` | 27.4M | 6.06 | 9.09 | 11.19 | 10.34 | 4.05 | 1.42 | 0.25 |
 
-Gaborformer 6-stem outperforms `htdemucs_6s` by **+2.71 dB** overall, beats BS-RoFormer-SW on vocals (**+0.32 dB**) and drums (**+0.29 dB**), and matches its summed harmonic fold (`guitar + piano + other`: 9.25 vs. 9.26 dB), while trailing BS-RoFormer-SW on guitar, piano, and other. Pass a local 6-stem checkpoint with `--weights` (see [CLI guide](docs/usage.md#6-stem-model)); `--model 6s` will download automatically once published on Hugging Face.
+Gaborformer 6-stem outperforms `htdemucs_6s` by **+2.71 dB** overall, beats BS-RoFormer-SW on vocals (**+0.32 dB**) and drums (**+0.30 dB**), and matches its summed harmonic fold (`guitar + piano + other`: 9.25 vs. 9.26 dB), while trailing BS-RoFormer-SW on guitar, piano, and other.
+
+```bash
+gaborformer song.wav --model 6s --out separated-6s
+```
 
 ## Keep experimenting
 
-**If you want to keep training or fine-tuning, use the provided [`.pt` file](https://huggingface.co/sevagh/gaborformer/resolve/v1.0.0/gaborformer.pt).**
+**If you want to keep training or fine-tuning, use the provided `.pt` file: [4-stem](https://huggingface.co/sevagh/gaborformer/resolve/v1.0.0/gaborformer.pt) or [6-stem](https://huggingface.co/sevagh/gaborformer/resolve/v1.1.0/gaborformer-6s.pt).**
 
 - [Pretrained weights](weights/README.md): Hugging Face downloads, R2 mirror, and checksums.
 - [Architecture and training](docs/research.md): NSGT design, training recipe, fine-tuning, and compute budget.

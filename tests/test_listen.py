@@ -72,3 +72,31 @@ def test_reject_invalid_stems_before_writing(tmp_path):
     with pytest.raises(RuntimeError, match="Invalid other"):
         listen.write_stems(tmp_path / "stems", stems, 10)
     assert not (tmp_path / "stems").exists()
+
+
+def test_six_stem_checkpoint_is_folded_for_four_stem_comparison(tmp_path, monkeypatch):
+    import importlib
+    from types import SimpleNamespace
+    import torch
+    from gaborformer.model import STEMS_6
+
+    separation = importlib.import_module("gaborformer.separate")
+    model = SimpleNamespace(stems=STEMS_6, n_stems=6, length=64)
+    result = torch.stack([torch.full((2, 64), float(i)) for i in range(6)])
+    monkeypatch.setattr(separation, "load_model", lambda *args: (model, {}))
+    monkeypatch.setattr(separation, "separate", lambda *args, **kwargs: result)
+    checkpoint = tmp_path / "six-stem.pt"
+    checkpoint.write_bytes(b"fixture checkpoint")
+    audio = tmp_path / "audio.wav"
+    sf.write(audio, np.zeros((64, 2), dtype=np.float32), 44100, subtype="FLOAT")
+    output = tmp_path / "stems"
+
+    listen.main([str(audio), "--worker", "gaborformer", "--weights", str(checkpoint),
+                 "--out", str(output), "--cpu"])
+
+    assert {p.stem for p in output.glob("*.wav")} == set(listen.STEMS)
+    other, rate = sf.read(output / "other.wav")
+    assert rate == 44100
+    np.testing.assert_array_equal(other, 12.0)  # guitar (3) + piano (4) + other (5).
+    metadata = json.loads((output / "model.json").read_text())
+    assert metadata["stem_mapping"] == {"other": ["other", "guitar", "piano"]}

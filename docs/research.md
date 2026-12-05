@@ -2,6 +2,8 @@
 
 [← README](../README.md)
 
+The architecture and training recipe below describe the original 4-stem release. The [6-stem variant](results.md#6-stem-evaluation-moisesdb-30) retains the backbone and adds guitar and piano mask heads. Its FP32 `.pt` checkpoint can initialize a custom six-stem training pipeline; the bundled MUSDB18-HQ trainer and data loader remain four-stem.
+
 ## Architecture
 
 Gaborformer revisits the idea behind my 2021 master's work, [xumx-sliCQ][xumx]: use the NSGT as the time-frequency representation for music separation. The new model brings that representation to a modern transformer that exchanges information across both time and frequency.

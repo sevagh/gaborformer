@@ -2,7 +2,8 @@ Gaborformer pretrained weights
 Copyright (c) 2026 Sevag Hanssian
 
 The pretrained weights in this directory are released for non-commercial use only.
-- The 4-stem weights (`gaborformer*`) were trained exclusively on MUSDB18-HQ.
+- The 4-stem weights (`gaborformer-fp16.safetensors`, `gaborformer-fp32.safetensors`,
+  and `gaborformer.pt`) were trained exclusively on MUSDB18-HQ.
 - The 6-stem weights (`gaborformer-6s*`) were warm-started from the 4-stem model
   and trained on MUSDB18-HQ, MoisesDB (training split), MedleyDB, and additional
   multitrack and solo-instrument corpora.
