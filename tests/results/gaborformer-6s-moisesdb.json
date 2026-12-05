@@ -1,0 +1,271 @@
+{
+  "checkpoint": "weights/gaborformer-6s-fp16.safetensors",
+  "cfg": {
+    "frontend": "lin10.77-cq4k-bw43-u16k500@hop1024@timeinv@read10.77",
+    "bands": "budget10-mid-2k65",
+    "length": 352800,
+    "dim": 512,
+    "depth": 16,
+    "heads": 8,
+    "dim_head": 64,
+    "mask_depth": 2,
+    "mask_mult": 1,
+    "stems": [
+      "vocals",
+      "drums",
+      "bass",
+      "guitar",
+      "piano",
+      "other"
+    ]
+  },
+  "step": 6000,
+  "dataset": "MoisesDB-30 held-out test split (30 artist-disjoint tracks)",
+  "metric": "whole-track uSDR (MDX new SDR) in dB, averaged over tracks where each stem is present",
+  "inference": {
+    "precision": "bf16",
+    "overlap": 0.5,
+    "compile": false,
+    "batch_size": 8
+  },
+  "summary": {
+    "usdr": {
+      "vocals": 11.85,
+      "drums": 14.225,
+      "bass": 12.902,
+      "guitar": 6.842,
+      "piano": 4.144,
+      "other": 2.611
+    },
+    "usdr_avg": 8.7623,
+    "harmonic_fold_usdr": 9.248,
+    "four_stem_fold_avg": 12.056,
+    "present_tracks": {
+      "vocals": 30,
+      "drums": 30,
+      "bass": 30,
+      "guitar": 30,
+      "piano": 15,
+      "other": 22
+    }
+  },
+  "tracks": {
+    "Andy Bennett - Baby Let Me Hold You Tonight": {
+      "vocals": 16.291,
+      "drums": 8.686,
+      "bass": 17.341,
+      "guitar": 6.045,
+      "piano": 6.893,
+      "other": 6.029
+    },
+    "Andy Bennett - End Of The Affair": {
+      "vocals": 18.857,
+      "drums": 21.001,
+      "bass": -0.058,
+      "guitar": 9.977,
+      "other": -3.952
+    },
+    "Andy Bennett - Let You Down Again": {
+      "vocals": 20.137,
+      "drums": 21.447,
+      "bass": 17.588,
+      "guitar": 4.895,
+      "piano": 5.385,
+      "other": 1.959
+    },
+    "Ben James - Home": {
+      "vocals": 12.077,
+      "drums": 17.11,
+      "bass": 13.395,
+      "guitar": 1.582,
+      "piano": 4.912,
+      "other": 3.589
+    },
+    "Ben James - Songbird": {
+      "vocals": 10.934,
+      "drums": 12.499,
+      "bass": 14.428,
+      "guitar": 4.617,
+      "piano": 3.199,
+      "other": 2.631
+    },
+    "Ben James - The Bench": {
+      "vocals": 12.87,
+      "drums": 17.058,
+      "bass": 16.042,
+      "guitar": -0.044,
+      "piano": 7.354,
+      "other": 2.468
+    },
+    "Ben James - We Were Young": {
+      "vocals": 11.65,
+      "drums": 16.517,
+      "bass": 16.442,
+      "guitar": 4.001,
+      "piano": 3.94,
+      "other": 3.401
+    },
+    "Ben James - Yesterday": {
+      "vocals": 11.13,
+      "drums": 17.458,
+      "bass": 16.262,
+      "guitar": 5.634,
+      "piano": 2.993,
+      "other": 4.256
+    },
+    "Calculus - Enouement": {
+      "vocals": 13.615,
+      "drums": 13.367,
+      "bass": 13.162,
+      "guitar": 8.699
+    },
+    "Drawing Hands - Love You And Leave You": {
+      "vocals": 12.467,
+      "drums": 14.487,
+      "bass": 9.443,
+      "guitar": 7.764,
+      "piano": 1.868
+    },
+    "Evolving Habits - Mountains Of Madness": {
+      "vocals": 11.701,
+      "drums": 12.76,
+      "bass": 12.509,
+      "guitar": 8.042,
+      "other": 2.001
+    },
+    "Frank Sermon - 4 Sets": {
+      "vocals": 14.665,
+      "drums": 19.791,
+      "bass": 16.115,
+      "guitar": 6.249,
+      "piano": 7.718,
+      "other": 4.837
+    },
+    "Frank Sermon - Creatures Of The Night": {
+      "vocals": 7.929,
+      "drums": 10.499,
+      "bass": 9.515,
+      "guitar": 5.711,
+      "piano": 2.351,
+      "other": -4.492
+    },
+    "Frank Sermon - Diamond Eyes": {
+      "vocals": 9.422,
+      "drums": 15.461,
+      "bass": 15.125,
+      "guitar": 10.49,
+      "piano": 1.817,
+      "other": -6.758
+    },
+    "Frank Sermon - Divisions": {
+      "vocals": 11.532,
+      "drums": 13.532,
+      "bass": 9.555,
+      "guitar": 9.73
+    },
+    "Frank Sermon - Fine Line": {
+      "vocals": 9.434,
+      "drums": 11.206,
+      "bass": 10.993,
+      "guitar": 6.0,
+      "other": 4.893
+    },
+    "Frank Sermon - Unassuming Truth": {
+      "vocals": 15.455,
+      "drums": 17.504,
+      "bass": 14.173,
+      "guitar": 9.949,
+      "piano": 4.309,
+      "other": 11.301
+    },
+    "Greenbacks - Thinking It's a Sign": {
+      "vocals": 12.842,
+      "drums": 18.378,
+      "bass": 19.662,
+      "guitar": 15.794
+    },
+    "Halos On Hooligans - Doors": {
+      "vocals": 8.744,
+      "drums": 11.784,
+      "bass": 12.356,
+      "guitar": 1.91,
+      "piano": 3.6,
+      "other": 0.514
+    },
+    "Halos On Hooligans - Perpetual Fright": {
+      "vocals": 6.926,
+      "drums": 8.428,
+      "bass": 9.567,
+      "guitar": 3.827,
+      "other": 1.735
+    },
+    "Halos On Hooligans - Scream And Shout": {
+      "vocals": 7.36,
+      "drums": 10.096,
+      "bass": 15.553,
+      "guitar": 5.241,
+      "other": 2.675
+    },
+    "HoundedSoul - Dear You": {
+      "vocals": 6.395,
+      "drums": 11.886,
+      "bass": 12.091,
+      "guitar": 5.669,
+      "piano": 2.941,
+      "other": 0.679
+    },
+    "Liquid Biscuit - Into The Well": {
+      "vocals": 11.864,
+      "drums": 13.071,
+      "bass": 11.322,
+      "guitar": 7.23,
+      "other": 6.341
+    },
+    "Lodestone - Standin' On My Own Two Feet": {
+      "vocals": 12.261,
+      "drums": 11.622,
+      "bass": 14.59,
+      "guitar": 10.244
+    },
+    "Mansa Musa - Sightseers": {
+      "vocals": 12.711,
+      "drums": 13.982,
+      "bass": 12.541,
+      "guitar": 9.886,
+      "other": 6.108
+    },
+    "ProRata - Broken": {
+      "vocals": 10.471,
+      "drums": 15.797,
+      "bass": 13.716,
+      "guitar": 5.562,
+      "piano": 2.888,
+      "other": 3.931
+    },
+    "ProRata - Fight The Feeling": {
+      "vocals": 11.246,
+      "drums": 14.816,
+      "bass": 15.342,
+      "guitar": 8.236,
+      "other": 3.289
+    },
+    "The Tainted - Sleep is Easier": {
+      "vocals": 12.641,
+      "drums": 14.323,
+      "bass": 12.281,
+      "guitar": 9.67
+    },
+    "Virtual Tongues - Myeloma": {
+      "vocals": 10.534,
+      "drums": 12.543,
+      "bass": 9.172,
+      "guitar": 5.698
+    },
+    "Virtual Tongues - Pontiac": {
+      "vocals": 11.328,
+      "drums": 9.632,
+      "bass": 6.826,
+      "guitar": 6.941
+    }
+  }
+}

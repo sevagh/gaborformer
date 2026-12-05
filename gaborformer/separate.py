@@ -111,9 +111,10 @@ def main(argv=None):
     import soundfile as sf
     from .audio import read_audio
 
-    p = argparse.ArgumentParser(description="Separate audio files into vocals, drums, bass and other.")
+    p = argparse.ArgumentParser(description="Separate audio files into 4 stems (vocals, drums, bass, other) or 6 stems (+ guitar, piano).")
     p.add_argument("audio", nargs="+", help="mono or stereo audio; automatically resampled to 44.1 kHz")
-    p.add_argument("--weights", help="local .safetensors or .pt checkpoint; default: download the released FP16 weights")
+    p.add_argument("--model", choices=("4s", "6s"), default="4s", help="released model variant to download (default 4s; ignored when --weights is passed)")
+    p.add_argument("--weights", help="local .safetensors or .pt checkpoint; default: download the released FP16 weights (auto-detects 4 or 6 stems)")
     p.add_argument("--offline", action="store_true", help="use only cached or local weights, without contacting Hugging Face")
     p.add_argument("--revision", help="Hugging Face revision to download; primarily for testing a private release")
     p.add_argument("--out", default="separated")
@@ -134,11 +135,12 @@ def main(argv=None):
         weights = a.weights
     else:
         try:
-            weights = download_weights(offline=a.offline, revision=a.revision)
+            weights = download_weights(model=a.model, offline=a.offline, revision=a.revision) if a.model != "4s" else download_weights(offline=a.offline, revision=a.revision)
         except RuntimeError as exc:
             p.error(str(exc))
     device = "cpu" if a.cpu or not torch.cuda.is_available() else "cuda"
     model, _ = load_model(weights, device, compile=a.compile)
+    stem_names = getattr(model, "stems", STEMS)
     for path in a.audio:
         try:
             audio = read_audio(path)
@@ -148,7 +150,7 @@ def main(argv=None):
         stems = separate(model, mix.to(device), batch_size=a.batch_size, overlap=a.overlap, precision=a.precision).cpu()
         d = os.path.join(a.out, os.path.splitext(os.path.basename(path))[0])
         os.makedirs(d, exist_ok=True)
-        for name, y in zip(STEMS, stems):
+        for name, y in zip(stem_names, stems):
             sf.write(os.path.join(d, name + ".wav"), y.T.numpy(), 44100, subtype="FLOAT")
         print(f"{path} -> {d}/", flush=True)
 

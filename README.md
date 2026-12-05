@@ -64,6 +64,20 @@ Parameter counts describe the complete system unless noted; `×` denotes separat
 
 [Full results](docs/results.md) include evaluation settings, source details, and our measured head-to-head with BS-RoFormer-SW.
 
+### C. 6-stem model (`gaborformer-6s`)
+
+The same `512×16` multi-resolution NSGT architecture is also available in a **6-stem variant** (**347.7M parameters**, **696 MB** FP16) separating **vocals, drums, bass, guitar, piano, and other**. It is warm-started from the 4-stem checkpoint and trained on MUSDB18-HQ, MoisesDB (training split), MedleyDB, and additional multitrack and solo-instrument corpora.
+
+Scores are **whole-track uSDR in dB** on a **30-track artist-disjoint held-out MoisesDB test split** (averaged over tracks where each stem is present); per-track scores are in [gaborformer-6s-moisesdb.json](tests/results/gaborformer-6s-moisesdb.json).
+
+| System | Parameters | Avg | Vocals | Drums | Bass | Guitar | Piano | Other |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| BS-RoFormer-SW | 174.7M | **9.39** | 11.53 | 13.93 | **12.96** | **7.57** | **6.69** | **3.69** |
+| **Gaborformer 6-stem** | **347.7M** | **8.76** | **11.85** | **14.22** | 12.90 | 6.84 | 4.14 | 2.61 |
+| `htdemucs_6s` | 27.4M | 6.06 | 9.09 | 11.19 | 10.34 | 4.05 | 1.42 | 0.25 |
+
+Gaborformer 6-stem outperforms `htdemucs_6s` by **+2.71 dB** overall, beats BS-RoFormer-SW on vocals (**+0.32 dB**) and drums (**+0.29 dB**), and matches its summed harmonic fold (`guitar + piano + other`: 9.25 vs. 9.26 dB), while trailing BS-RoFormer-SW on guitar, piano, and other. Pass a local 6-stem checkpoint with `--weights` (see [CLI guide](docs/usage.md#6-stem-model)); `--model 6s` will download automatically once published on Hugging Face.
+
 ## Keep experimenting
 
 **If you want to keep training or fine-tuning, use the provided [`.pt` file](https://huggingface.co/sevagh/gaborformer/resolve/v1.0.0/gaborformer.pt).**
@@ -78,7 +92,7 @@ This project was developed with substantial AI coding assistance, including Anth
 
 ## License
 
-Code: [MIT](LICENSE). Pretrained weights: [non-commercial use only](weights/LICENSE), trained exclusively on [MUSDB18-HQ](https://sigsep.github.io/datasets/musdb.html).
+Code: [MIT](LICENSE). Pretrained weights: [non-commercial use only](weights/LICENSE) (4-stem trained exclusively on [MUSDB18-HQ](https://sigsep.github.io/datasets/musdb.html); 6-stem trained on MUSDB18-HQ, [MoisesDB](https://github.com/moises-ai/moises-db), MedleyDB, and additional multitrack/solo corpora).
 
 [dicose]: https://arxiv.org/html/2412.06965v2#S5.T2.4.1
 [bsrf]: https://arxiv.org/html/2309.02612

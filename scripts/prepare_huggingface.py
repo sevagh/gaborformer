@@ -46,28 +46,36 @@ tags:
     return metadata + readme
 
 
+def _safetensors_cfg(path):
+    with path.open("rb") as f:
+        header_length = struct.unpack("<Q", f.read(8))[0]
+        header = json.loads(f.read(header_length))
+    return json.loads(header["__metadata__"]["cfg"])
+
+
 def prepare(out_dir):
-    from gaborformer.pretrained import WEIGHTS, sha256
+    from gaborformer.pretrained import WEIGHTS, WEIGHTS_6S, sha256
 
     out_dir = Path(out_dir)
-    sources = [(ROOT / "weights" / artifact["filename"], artifact) for artifact in WEIGHTS.values()]
+    artifacts = (*WEIGHTS.values(), *WEIGHTS_6S.values())
+    sources = [(ROOT / "weights" / artifact["filename"], artifact) for artifact in artifacts]
     # Check all inputs before writing the bundle; hashing streams through a small buffer.
     for source, artifact in sources:
         if sha256(source) != artifact["sha256"]:
             raise ValueError(f"SHA-256 mismatch for {source}")
-    sums = "".join(f"{a['sha256']}  {a['filename']}\n" for a in WEIGHTS.values())
+    sums = "".join(f"{a['sha256']}  {a['filename']}\n" for a in artifacts)
     if (ROOT / "weights/SHA256SUMS").read_text() != sums:
         raise ValueError("weights/SHA256SUMS does not match the release manifest")
-    with sources[0][0].open("rb") as f:
-        header_length = struct.unpack("<Q", f.read(8))[0]
-        header = json.loads(f.read(header_length))
     config = {
         "model_type": "gaborformer",
         "architectures": ["Gaborformer"],
         "sample_rate": 44100,
         "sources": ["vocals", "drums", "bass", "other"],
-        "model_config": json.loads(header["__metadata__"]["cfg"]),
+        "model_config": _safetensors_cfg(ROOT / "weights" / WEIGHTS["fp16"]["filename"]),
         "weights": WEIGHTS,
+        "sources_6s": ["vocals", "drums", "bass", "guitar", "piano", "other"],
+        "model_config_6s": _safetensors_cfg(ROOT / "weights" / WEIGHTS_6S["fp16"]["filename"]),
+        "weights_6s": WEIGHTS_6S,
     }
     # Refuse an existing folder to avoid uploading stale or unexpected files alongside the release.
     out_dir.mkdir(parents=True, exist_ok=False)
@@ -101,7 +109,7 @@ def main():
     if a.card_only:
         print(f"Prepared model card: {destination}")
     else:
-        print(f"Prepared {destination}: three checkpoints, config.json, SHA256SUMS, LICENSE, README.md")
+        print(f"Prepared {destination}: six checkpoints (4-stem and 6-stem), config.json, SHA256SUMS, LICENSE, README.md")
     print("No remote repository was created and no files were uploaded.")
 
 

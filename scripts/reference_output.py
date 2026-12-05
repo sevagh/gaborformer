@@ -61,20 +61,21 @@ def main(argv=None):
         raise SystemExit("give exactly one of --write or --check")
     device = "cpu" if a.cpu or not torch.cuda.is_available() else "cuda"
     model, ck = load_model(a.weights, device)
+    stem_names = getattr(model, "stems", STEMS)
     clip = make_clip()
     stems = separate(model, torch.from_numpy(clip).to(device), batch_size=a.batch_size, overlap=a.overlap, precision=a.precision).cpu().numpy()
     if a.write:
         import soundfile as sf
         os.makedirs(a.write, exist_ok=True)
         sf.write(os.path.join(a.write, "clip.wav"), clip.T, SR, subtype="FLOAT")
-        np.savez(os.path.join(a.write, "stems.npz"), **{s: stems[i] for i, s in enumerate(STEMS)}, clip=clip)
+        np.savez(os.path.join(a.write, "stems.npz"), **{s: stems[i] for i, s in enumerate(stem_names)}, clip=clip)
         info = {"checkpoint": os.path.basename(a.weights), "step": ck.get("step"), "cfg": ck["cfg"], "precision": a.precision, "overlap": a.overlap,
                 "batch_size": a.batch_size, "device": device, "torch": torch.__version__, "clip_sha256": digest(clip),
-                "stem_sha256": {s: digest(stems[i]) for i, s in enumerate(STEMS)}}
+                "stem_sha256": {s: digest(stems[i]) for i, s in enumerate(stem_names)}}
         json.dump(info, open(os.path.join(a.write, "reference.json"), "w"), indent=1)
         with open(os.path.join(a.write, "sha256.txt"), "w") as f:
             f.write(f"{info['clip_sha256']}  clip (float32 2x{clip.shape[1]})\n")
-            for s in STEMS:
+            for s in stem_names:
                 f.write(f"{info['stem_sha256'][s]}  {s} (float32 2x{clip.shape[1]})\n")
         print(json.dumps({k: v for k, v in info.items() if k != "cfg"}, indent=1))
     else:
@@ -82,7 +83,7 @@ def main(argv=None):
         info = json.load(open(os.path.join(a.check, "reference.json")))
         assert digest(ref["clip"]) == info["clip_sha256"] == digest(clip), "the synthesised clip differs from the reference clip"
         ok = True
-        for i, s in enumerate(STEMS):
+        for i, s in enumerate(stem_names):
             r, e = ref[s], stems[i]
             maxabs = float(np.abs(r - e).max())
             sdr = float(10 * np.log10((r.astype(np.float64) ** 2).sum() / max(((r - e).astype(np.float64) ** 2).sum(), 1e-20)))

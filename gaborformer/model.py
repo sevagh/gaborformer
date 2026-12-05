@@ -15,6 +15,7 @@ from .bands import BAND_PLANS
 from .nsgt import make_frontend
 
 STEMS = ("vocals", "drums", "bass", "other")
+STEMS_6 = ("vocals", "drums", "bass", "guitar", "piano", "other")
 
 
 class RMSNorm(nn.Module):
@@ -87,16 +88,31 @@ def mlp(dim_in, dim_out, dim_hidden, depth):
 
 # Architecture fields stored in release and training checkpoints.
 MODEL_KEYS = ("frontend", "bands", "length", "dim", "depth", "heads", "dim_head", "mask_depth", "mask_mult")
+OPTIONAL_KEYS = ("stems",)
+
+
+def _normalize_stems(stems, n_stems):
+    if stems is None:
+        return STEMS if n_stems == 4 else STEMS_6 if n_stems == 6 else tuple(f"stem{i}" for i in range(n_stems))
+    if isinstance(stems, str):
+        stems = tuple(s.strip() for s in stems.split(",") if s.strip())
+    else:
+        stems = tuple(stems)
+    if not stems:
+        raise ValueError("stems must be nonempty")
+    return stems
 
 
 class Gaborformer(nn.Module):
     """audio (batch, channels, length) -> stems (batch, n_stems, channels, length)."""
 
     def __init__(self, frontend="lin10.77-cq4k-bw43-u16k500@hop1024@timeinv@read10.77", bands="budget10-mid-2k65", length=352800, channels=2,
-                 n_stems=4, dim=512, depth=16, heads=8, dim_head=64, mask_depth=2, mask_mult=1, checkpointing=False):
+                 n_stems=4, dim=512, depth=16, heads=8, dim_head=64, mask_depth=2, mask_mult=1, checkpointing=False, stems=None):
         super().__init__()
         self.checkpointing = checkpointing
         self.frontend = make_frontend(frontend, length=length)
+        self.stems = _normalize_stems(stems, n_stems)
+        n_stems = len(self.stems)
         self.length, self.channels, self.n_stems = length, channels, n_stems
         self.plan = BAND_PLANS[bands](self.frontend)
         self.dim_in = [(e - s) * channels * 2 for s, e in self.plan]  # features x channels x (re, im)
@@ -121,10 +137,11 @@ class Gaborformer(nn.Module):
     @classmethod
     def from_config(cls, cfg, **kwargs):
         """Build from a checkpoint's cfg dict (as written by train.py and carried in the safetensors metadata)."""
-        unknown = set(cfg) - set(MODEL_KEYS)
+        allowed = set(MODEL_KEYS) | set(OPTIONAL_KEYS)
+        unknown = set(cfg) - allowed
         if unknown:
             raise ValueError(f"unsupported model configuration fields: {', '.join(sorted(unknown))}")
-        args = {k: cfg[k] for k in MODEL_KEYS if k in cfg}
+        args = {k: cfg[k] for k in (*MODEL_KEYS, *OPTIONAL_KEYS) if k in cfg}
         if not isinstance(args.get("mask_mult", 1), int):
             raise ValueError(f"per-stem mask widths ({cfg['mask_mult']!r}) are not supported here")
         return cls(**args, **kwargs)

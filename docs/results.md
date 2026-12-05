@@ -68,6 +68,22 @@ All four configurations give the same rounded average cSDR. Paired against the d
 
 See the [CLI guide](usage.md#compilation-and-measured-speed) for measured inference times and the cold/warm compilation trade-off.
 
+## 6-stem evaluation (MoisesDB-30)
+
+The 6-stem model (`gaborformer-6s`, **347.7M parameters**, **696 MB** FP16) keeps the exact same `512×16` multi-resolution NSGT backbone as the 4-stem release and expands the band-wise mask heads from 4 to 6 stems (`vocals`, `drums`, `bass`, `guitar`, `piano`, `other`). It is warm-started from the 4-stem checkpoint and trained on MUSDB18-HQ, MoisesDB (training split), MedleyDB, and additional multitrack and solo-instrument corpora.
+
+All three systems below were evaluated on the same **30-track artist-disjoint held-out MoisesDB test split** using **whole-track uSDR (MDX "new SDR")** averaged over the tracks where each stem is present (`30` tracks for vocals, drums, bass, and guitar; `15` for piano; `22` for other). Gaborformer 6-stem was evaluated with BF16 autocast, 8-second chunks, 50% overlap, and batch size 8. Per-track scores: [Gaborformer 6-stem](../tests/results/gaborformer-6s-moisesdb.json).
+
+| System | Parameters | 6-stem Avg | Vocals | Drums | Bass | Guitar | Piano | Other | G+P+O Fold | 4-stem Fold |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| BS-RoFormer-SW | 174.7M | **9.39** | 11.53 | 13.93 | **12.96** | **7.57** | **6.69** | **3.69** | **9.26** | 11.92 |
+| **Gaborformer 6-stem** | **347.7M** | **8.76** | **11.85** | **14.22** | 12.90 | 6.84 | 4.14 | 2.61 | 9.25 | **12.06** |
+| `htdemucs_6s` (`shifts=1`) | 27.4M | 6.06 | 9.09 | 11.19 | 10.34 | 4.05 | 1.42 | 0.25 | 6.12 | 9.18 |
+
+- **G+P+O Fold** is the uSDR of `(guitar + piano + other)` against the summed ground-truth harmonic stems; **4-stem Fold** is the mean of vocals, drums, bass, and G+P+O Fold.
+- Gaborformer 6-stem leads `htdemucs_6s` by **+2.71 dB** on average and outperforms BS-RoFormer-SW on vocals (**+0.32 dB**), drums (**+0.29 dB**), and the 4-stem folded average (**+0.14 dB**), while essentially matching bass and the G+P+O fold.
+- BS-RoFormer-SW retains a clear lead on **piano (+2.55 dB)**, **other (+1.08 dB)**, and **guitar (+0.73 dB)**, where artist-diverse studio piano and keyboard training coverage is the main bottleneck.
+
 [dicose]: https://arxiv.org/html/2412.06965v2#S5.T2.4.1
 [bsrf]: https://arxiv.org/html/2309.02612
 [mel]: https://arxiv.org/html/2310.01809#S1.T1.2

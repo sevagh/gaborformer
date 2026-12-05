@@ -3,8 +3,8 @@ import os
 import pytest
 import torch
 
-from gaborformer.model import Gaborformer, count_parameters
-from gaborformer.separate import load_model, separate, usdr
+from gaborformer.model import STEMS, STEMS_6, Gaborformer, count_parameters
+from gaborformer.separate import load_model, main as separate_main, separate, usdr
 
 LENGTH = 44100
 RELEASE = "lin10.77-cq4k-bw43-u16k500@hop1024@timeinv@read10.77"
@@ -128,3 +128,39 @@ def test_replan_initializes_from_a_coarser_plan():
     assert torch.equal(dst.band_split[i][1].weight, src.band_split[j][1].weight[:, c:c + (e - s) * 4])
     y = dst(torch.randn(2, 2, LENGTH))
     assert y.shape == (2, 4, 2, LENGTH) and torch.isfinite(y).all()
+
+
+def test_six_stem_architecture_size():
+    m = Gaborformer(stems=STEMS_6)
+    assert m.n_stems == 6 and m.stems == STEMS_6
+    assert len(m.plan) == 131 and abs(count_parameters(m) / 1e6 - 347.7) < 0.1
+    del m
+
+
+def test_six_stem_roundtrip_and_cli_outputs(tmp_path):
+    import soundfile as sf
+    from scripts.export_weights import export
+
+    cfg = {"frontend": RELEASE, "bands": "budget10-mid-2k65", "length": LENGTH, "dim": 32, "depth": 1, "heads": 2,
+           "dim_head": 16, "mask_depth": 2, "mask_mult": 1, "stems": list(STEMS_6)}
+    torch.manual_seed(0)
+    m = Gaborformer.from_config(cfg).eval()
+    assert m.stems == STEMS_6 and m.n_stems == 6
+    src = tmp_path / "best6.pt"
+    torch.save({"cfg": cfg, "model": m.state_dict(), "step": 6000}, src)
+    written, _ = export(str(src), str(tmp_path), "tiny-6s", dtypes=("fp16",))
+    ckpt = written[0][0]
+
+    x = torch.randn(1, 2, LENGTH)
+    with torch.no_grad():
+        loaded, ck = load_model(ckpt, device="cpu")
+        assert loaded.stems == STEMS_6 and loaded.n_stems == 6
+        assert ck["cfg"]["stems"] == list(STEMS_6)
+        assert loaded(x).shape == (1, 6, 2, LENGTH)
+
+    wav = tmp_path / "clip.wav"
+    sf.write(wav, (torch.randn(LENGTH, 2) * 0.1).numpy(), 44100, subtype="FLOAT")
+    out = tmp_path / "sep"
+    separate_main([str(wav), "--weights", ckpt, "--out", str(out), "--cpu", "--batch-size", "1"])
+    assert sorted(p.name for p in (out / "clip").iterdir()) == sorted(f"{s}.wav" for s in STEMS_6)
+    assert Gaborformer(**TINY).stems == STEMS

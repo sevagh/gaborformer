@@ -28,6 +28,16 @@ Use `--offline` to require cached or local weights without contacting Hugging Fa
 
 For private checkpoints, authenticate with `hf auth login` using an account with access, or pass a local checkpoint with `--weights`.
 
+## 6-stem model
+
+The 6-stem checkpoint (`gaborformer-6s`, 347.7M parameters, 696 MB FP16) uses the same CLI and writes six 44.1 kHz stereo 32-bit float WAVs (`vocals.wav`, `drums.wav`, `bass.wav`, `guitar.wav`, `piano.wav`, `other.wav`). Stem count and names are detected automatically from checkpoint metadata:
+
+```bash
+gaborformer song.wav --weights weights/gaborformer-6s-fp16.safetensors --out separated
+```
+
+Once the 6-stem release is uploaded and pinned on Hugging Face, `--model 6s` will download and verify it automatically. On the same RTX 3090 (BF16, 50% overlap, batch size 8), steady-state inference on a 210-second track takes **16.3 s without compilation** (12.9× real-time), nearly matching the 4-stem model because the transformer trunk dominates compute.
+
 ## Audio formats and output
 
 The equivalent module command is `python -m gaborformer.separate`. **M4A/AAC input is supported through FFmpeg**, included in the Docker image; for a local installation, install `ffmpeg` on your system. Mono and stereo inputs at other sample rates are **automatically resampled to 44.1 kHz** using [SoXR](https://python-soxr.readthedocs.io/) in high-quality mode. Mono is duplicated to stereo. Output goes to `separated/song/{vocals,drums,bass,other}.wav` as 44.1 kHz stereo, 32-bit float audio.

@@ -79,7 +79,39 @@ def test_private_or_unpublished_repo_has_actionable_error(monkeypatch):
 def test_builtin_hashes_match_published_checksums():
     root = Path(__file__).resolve().parents[1]
     listed = dict(line.split()[::-1] for line in (root / "weights/SHA256SUMS").read_text().splitlines())
-    assert listed == {a["filename"]: a["sha256"] for a in pretrained.WEIGHTS.values()}
+    expected = {a["filename"]: a["sha256"] for a in (*pretrained.WEIGHTS.values(), *pretrained.WEIGHTS_6S.values())}
+    assert listed == expected
+
+
+def test_six_stem_download_requires_pinned_or_explicit_revision(monkeypatch):
+    monkeypatch.setattr(pretrained, "REVISION_6S", None)
+    with pytest.raises(RuntimeError, match="--weights"):
+        pretrained.download_weights(model="6s")
+
+
+def test_six_stem_download_with_explicit_revision_validates_manifest(tmp_path, monkeypatch):
+    payload = b"small 6s checkpoint fixture"
+    path = tmp_path / "weights-6s.safetensors"
+    path.write_bytes(payload)
+    artifact = {"filename": path.name, "sha256": pretrained.sha256(path)}
+    monkeypatch.setattr(pretrained, "WEIGHTS_6S", {"fp16": artifact})
+    (tmp_path / "config.json").write_text(json.dumps({"model_type": "gaborformer", "weights_6s": {"fp16": artifact}}))
+    calls = []
+
+    def download(*, filename, **kwargs):
+        calls.append({"filename": filename, **kwargs})
+        return str(tmp_path / filename)
+
+    monkeypatch.setattr(huggingface_hub, "hf_hub_download", download)
+    revision = "b" * 40
+    assert pretrained.download_weights(model="6s", revision=revision) == path
+    assert [c["filename"] for c in calls] == ["config.json", path.name]
+    assert all(c["revision"] == revision for c in calls)
+
+
+def test_invalid_model_variant_is_rejected():
+    with pytest.raises(ValueError, match="model must be"):
+        pretrained.download_weights(model="8s")
 
 
 def test_model_card_rewrites_local_links_and_keeps_one_disclosure():
