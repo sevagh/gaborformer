@@ -54,10 +54,10 @@ def _safetensors_cfg(path):
 
 
 def prepare(out_dir):
-    from gaborformer.pretrained import WEIGHTS, WEIGHTS_6S, sha256
+    from gaborformer.pretrained import WEIGHTS, WEIGHTS_6S, WEIGHTS_AMALGAM_2P, sha256
 
     out_dir = Path(out_dir)
-    artifacts = (*WEIGHTS.values(), *WEIGHTS_6S.values())
+    artifacts = (*WEIGHTS.values(), *WEIGHTS_6S.values(), *WEIGHTS_AMALGAM_2P.values())
     sources = [(ROOT / "weights" / artifact["filename"], artifact) for artifact in artifacts]
     # Check all inputs before writing the bundle; hashing streams through a small buffer.
     for source, artifact in sources:
@@ -76,6 +76,7 @@ def prepare(out_dir):
         "sources_6s": ["vocals", "drums", "bass", "guitar", "piano", "other"],
         "model_config_6s": _safetensors_cfg(ROOT / "weights" / WEIGHTS_6S["fp16"]["filename"]),
         "weights_6s": WEIGHTS_6S,
+        "weights_amalgam_2p": WEIGHTS_AMALGAM_2P,
     }
     # Refuse an existing folder to avoid uploading stale or unexpected files alongside the release.
     out_dir.mkdir(parents=True, exist_ok=False)
@@ -109,7 +110,7 @@ def main():
     if a.card_only:
         print(f"Prepared model card: {destination}")
     else:
-        print(f"Prepared {destination}: six checkpoints (4-stem and 6-stem), config.json, SHA256SUMS, LICENSE, README.md")
+        print(f"Prepared {destination}: checkpoints, config.json, SHA256SUMS, LICENSE, README.md")
     print("No remote repository was created and no files were uploaded.")
 
 

@@ -36,6 +36,25 @@ WEIGHTS_6S = {
         "sha256": "f1c68516e92c3c49ff2d971a3288014004584e01a7c33eb2e3cb1fb88ba26352",
     },
 }
+# Pin Amalgam 2P downloads to the immutable v1.2.0 model commit.
+REVISION_AMALGAM_2P = "07b3ac9ca95dda62e294f0b6d6284cde406caf11"
+WEIGHTS_AMALGAM_2P = {
+    "fp16": {
+        "filename": "gaborformer-6s-amalgam-2p-fp16.safetensors",
+        "sha256": "4ea1184e6fde6cc1f1c1bc2b072f4a3a7efe9fb43d5b5cd9db770d78648d0684",
+    },
+}
+
+
+def weight_release(model):
+    """Return the artifact manifest, pinned revision, and Hub config key."""
+    if model == "4s":
+        return WEIGHTS, REVISION, "weights"
+    if model == "6s":
+        return WEIGHTS_6S, REVISION_6S, "weights_6s"
+    if model == "amalgam-2p":
+        return WEIGHTS_AMALGAM_2P, REVISION_AMALGAM_2P, "weights_amalgam_2p"
+    raise ValueError(f"model must be '4s', '6s', or 'amalgam-2p', got {model!r}")
 
 
 def sha256(path):
@@ -49,27 +68,20 @@ def sha256(path):
 def download_weights(variant="fp16", *, model="4s", offline=False, revision=None):
     """Return a verified cached checkpoint, using the normal HF login for private repos.
 
-    `model` selects `"4s"` (4-stem, MUSDB18-HQ-only) or `"6s"` (6-stem). `offline=True` only
-    reads the cache. An explicit revision overrides the pinned commit but must still match this
+    `offline=True` only reads the cache. An explicit revision overrides the pinned commit but must still match this
     release's checkpoint manifest and checksums.
     """
     from huggingface_hub import hf_hub_download
     from huggingface_hub.errors import HfHubHTTPError, LocalEntryNotFoundError
     from httpx import HTTPError
 
-    if model == "4s":
-        manifest, default_revision, config_key = WEIGHTS, REVISION, "weights"
-    elif model == "6s":
-        manifest, default_revision, config_key = WEIGHTS_6S, REVISION_6S, "weights_6s"
-    else:
-        raise ValueError(f"model must be '4s' or '6s', got {model!r}")
-
+    manifest, default_revision, config_key = weight_release(model)
     artifact = manifest[variant]
     revision = revision or default_revision
     if revision is None:
         raise RuntimeError(
-            "The 6-stem Gaborformer release is not yet pinned to a Hugging Face revision. "
-            "Use --weights /path/to/gaborformer-6s-fp16.safetensors, or pass --revision <commit> once uploaded."
+            f"The {model} release is not pinned to a Hugging Face revision. "
+            f"Use --weights /path/to/{artifact['filename']} or pass --revision <commit>."
         )
     kwargs = {"repo_id": REPO_ID, "revision": revision, "local_files_only": offline}
     try:

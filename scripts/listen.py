@@ -37,10 +37,10 @@ def worker(args):
 
     name = args.worker
     if name == "gaborformer":
-        path = Path(args.weights) if args.weights else pretrained.download_weights(offline=args.offline)
+        path = Path(args.weights) if args.weights else pretrained.download_weights(model=args.model, offline=args.offline)
         metadata = {"checkpoint_sha256": pretrained.sha256(path)}
         if not args.weights:
-            metadata.update(repo_id=pretrained.REPO_ID, revision=pretrained.REVISION)
+            metadata.update(repo_id=pretrained.REPO_ID, revision=pretrained.weight_release(args.model)[1])
     else:
         paths = competitors.download(name, offline=args.offline)
         metadata = competitors.ARTIFACTS[name].copy()
@@ -59,15 +59,14 @@ def worker(args):
     torch.manual_seed(args.seed)
     print(f"Separating with {name} on {device}", flush=True)
     if name == "gaborformer":
-        from gaborformer.separate import load_model, separate
-        model, _ = load_model(path, device)
-        result = separate(model, mix.to(device), batch_size=args.batch_size, precision=args.precision)
-        stems = dict(zip(model.stems, result.cpu().numpy()))
-        if model.n_stems == 6:
+        from gaborformer.separate import load_separator
+        run, names, settings = load_separator(path, device, batch_size=args.batch_size, precision=args.precision,
+                                               compile=args.compile, fast=args.fast)
+        stems = dict(zip(names, run(mix).cpu().numpy()))
+        if len(names) == 6:
             stems = competitors.sw_four_stems(stems)
             metadata["stem_mapping"] = {"other": ["other", "guitar", "piano"]}
-        metadata.update(precision=args.precision if device.type == "cuda" else "fp32",
-                        chunk_samples=model.length, overlap=0.5, batch_size=args.batch_size)
+        metadata.update(settings)
     elif name == "dicose":
         stems = competitors.dicose(paths, mix, device)
         metadata.update(chunk_samples=485100, overlap=0.5, sampler="cm_multistep_cd",
@@ -85,8 +84,10 @@ def run_models(args, audio=None, destination=None):
     selected = MODELS if args.include_competitors else MODELS[:1]
     for name in selected:
         command = [sys.executable, "-m", "scripts.listen", "--worker", name,
-                   "--precision", args.precision, "--batch-size", str(args.batch_size),
+                   "--model", args.model, "--batch-size", str(args.batch_size),
                    "--seed", str(args.seed)]
+        if args.precision:
+            command += ["--precision", args.precision]
         if audio is not None:
             command += [str(audio), "--out", str(destination / name)]
         for option in ("cpu", "offline", "download_only"):
@@ -94,6 +95,10 @@ def run_models(args, audio=None, destination=None):
                 command.append("--" + option.replace("_", "-"))
         if args.weights and name == "gaborformer":
             command += ["--weights", str(Path(args.weights).resolve())]
+        if name == "gaborformer":
+            for option in ("compile", "fast"):
+                if getattr(args, option):
+                    command.append("--" + option)
         # A separate process frees each model and its CUDA context before the next.
         subprocess.run(command, check=True)
 
@@ -106,8 +111,11 @@ def main(argv=None):
     parser.add_argument("--download-only", action="store_true", help="cache and verify weights without inference; no audio needed")
     parser.add_argument("--offline", action="store_true", help="require already-cached checkpoints")
     parser.add_argument("--weights", help="local Gaborformer checkpoint")
+    parser.add_argument("--model", choices=("4s", "6s", "amalgam-2p"), default="4s")
     parser.add_argument("--cpu", action="store_true")
-    parser.add_argument("--precision", choices=("bf16", "fp16", "fp32"), default="bf16", help="Gaborformer CUDA precision")
+    parser.add_argument("--precision", choices=("bf16", "fp16", "fp32", "fp8"), help="Gaborformer CUDA precision")
+    parser.add_argument("--compile", action="store_true", help="compile the Gaborformer transformers")
+    parser.add_argument("--fast", action="store_true", help="Amalgam 2P only: use 25%% overlap on the second pass")
     parser.add_argument("--batch-size", type=int, default=1, help="Gaborformer batch size (default: 1)")
     parser.add_argument("--seed", type=int, default=0, help="DiCoSe sampling seed (default: 0)")
     parser.add_argument("--worker", choices=MODELS, help=argparse.SUPPRESS)

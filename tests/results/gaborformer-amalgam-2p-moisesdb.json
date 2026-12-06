@@ -1,0 +1,54 @@
+{
+  "dataset": "MoisesDB-30",
+  "metric": "whole-track uSDR (dB)",
+  "n_tracks": 30,
+  "params": 541817520,
+  "compute_precision": "fp16",
+  "checkpoint": "gaborformer-6s-amalgam-2p-fp16.safetensors",
+  "runs": {
+    "2p": {
+      "pass1_overlap": 0.5,
+      "pass2_overlap": 0.5,
+      "summary": {
+        "vocals": 11.849,
+        "drums": 14.218,
+        "bass": 12.881,
+        "guitar": 6.916,
+        "piano": 5.192,
+        "other": 3.323
+      },
+      "six_avg": 9.0632,
+      "fold": 9.311,
+      "four_stem_fold": 12.065,
+      "avg_rt_x_30tracks": 14.3,
+      "speed_rtx3090_210s": {
+        "load_sec": 1.3,
+        "sec_210s": 14.35,
+        "rt_x": 14.6,
+        "peak_vram_gib": 7.25
+      }
+    },
+    "2p_fast": {
+      "pass1_overlap": 0.5,
+      "pass2_overlap": 0.25,
+      "summary": {
+        "vocals": 11.849,
+        "drums": 14.218,
+        "bass": 12.881,
+        "guitar": 6.921,
+        "piano": 5.171,
+        "other": 3.339
+      },
+      "six_avg": 9.0632,
+      "fold": 9.311,
+      "four_stem_fold": 12.065,
+      "avg_rt_x_30tracks": 16.1,
+      "speed_rtx3090_210s": {
+        "load_sec": 1.3,
+        "sec_210s": 11.76,
+        "rt_x": 17.9,
+        "peak_vram_gib": 7.25
+      }
+    }
+  }
+}

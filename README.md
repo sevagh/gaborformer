@@ -2,41 +2,24 @@
 
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-sevagh%2Fgaborformer-yellow)](https://huggingface.co/sevagh/gaborformer)
 
-Gaborformer is a **music stem separation model** released by [sevagh](https://github.com/sevagh) (Sevag Hanssian).
+Gaborformer is my music stem separation model. It pairs an invertible nonstationary Gabor transform ([NSGT][nsgt-paper], [sliCQ][slicq-paper]) with a [band-split RoPE transformer][bsrf-paper], building on [xumx-sliCQ][xumx-paper] and [Phil Wang’s BS-RoFormer implementation][lucidrains]. I developed it with substantial [AI coding assistance](#ai-assistance).
 
-:robot: Gaborformer was developed with substantial AI coding assistance; see [AI assistance](#ai-assistance).
-
-## Abstract
-
-Gaborformer revisits NSGT-based spectral masking for music source separation, a revisit of my older project [xumx-sliCQ](https://github.com/sevagh/xumx-sliCQ) ([Hanssian, 2021][xumx-paper]). It combines an invertible, multi-resolution **nonstationary Gabor transform** ([Balazs et al., 2011][nsgt-paper]; [Holighaus et al., 2013][slicq-paper]) with a **BS-RoFormer-style network** ([Lu et al., 2024][bsrf-paper]), building on [Phil Wang's PyTorch implementation][lucidrains]. Trained exclusively on the standard **86-track training subset of MUSDB18-HQ**, a single model separates **vocals, drums, bass, and other** and achieves **11.46 dB average cSDR** on the **50-track test set**.
-
-The 4-stem model has **266.6M parameters** and **533 MB** FP16 weights. Inference code, training code, and per-track evaluation results are included. A [6-stem model](#c-6-stem-model-gaborformer-6s) is also available.
-
-## Quickstart
-
-Requires Python 3.10+ and PyTorch 2.4+. Use a CUDA-enabled PyTorch build for GPU inference.
+I trained the 4-stem model on the standard 86-track MUSDB18-HQ training split. It scores **11.46 dB cSDR** on the test set. **Amalgam 2P** is the two-pass 6-stem model. It scores **9.06 dB uSDR** on MoisesDB-30 and raises piano from **4.14 to 5.19 dB** over my single-pass release. BS-RoFormer-SW scores **9.39 dB** overall on the same split.
 
 ```bash
 git clone https://github.com/sevagh/gaborformer.git
 cd gaborformer
 python -m pip install -e .
-gaborformer song.wav --out separated
+gaborformer song.wav
+gaborformer song.wav --model 6s --out separated-6s
+gaborformer song.wav --model amalgam-2p --out separated-2p
 ```
 
-Weights download automatically from [Hugging Face](https://huggingface.co/sevagh/gaborformer) and are cached locally. The CLI creates `separated/song/` with four stem WAVs. Inputs are automatically resampled to 44.1 kHz; M4A/AAC requires system FFmpeg, included in Docker.
+Weights download automatically. [CLI](docs/usage.md) · [Docker](docs/docker.md) · [Weights](weights/README.md) · [Architecture and training](docs/research.md)
 
-- [CLI guide](docs/usage.md): uv, audio formats, local weights, offline use, and options.
-- [Docker guide](docs/docker.md): NVIDIA GPU setup and a three-way listening comparison with DiCoSe and BS-RoFormer-SW.
+Tables A and B use cSDR in dB on the 50-track MUSDB18-HQ test set. [Sources and evaluation protocol](docs/results.md#a-trained-on-musdb18-hq-only).
 
-## Results
-
-Gaborformer has the highest average cSDR in the [MUSDB18-HQ-only comparison](docs/results.md#a-trained-on-musdb18-hq-only): **+1.05 dB over DiCoSe** and **+1.44 dB over BS-RoFormer L=9**. It is **0.53 dB below the SDX'23-winning BS-RoFormer**, which used 450 additional training songs and 50 additional validation songs.
-
-Tables A and B report **cSDR in dB (higher is better)** on the 50-track MUSDB18-HQ test set. Competitor scores are published results, except BS-RoFormer-SW, which we evaluated ourselves.
-
-Parameter counts describe the complete system unless noted; `×` denotes separate stem models.
-
-### A. Trained on MUSDB18-HQ only
+## A. Trained on MUSDB18-HQ only
 
 | System | Parameters | Training songs | Avg | Vocals | Drums | Bass | Other |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -46,13 +29,9 @@ Parameter counts describe the complete system unless noted; `×` denotes separat
 | [Moises-Light][moises] | 4 × 5M | 86 | 9.96 | 10.92 | 10.93 | 10.04 | 7.95 |
 | [SFC-Locoformer Medium][sfc] | 16.0M | 86 | 9.95 | 9.94 | 11.25 | 10.85 | 7.77 |
 
-† The source does not specify the held-out validation split.
+† Validation split unspecified. ‡ DiCoSe backbone data inferred from its upstream listing. § Combined parameter count unspecified.
 
-‡ DiCoSe's backbone training data are inferred from its upstream model listing; see [provenance details](docs/results.md#a-trained-on-musdb18-hq-only).
-
-§ The L=9 source reports 82.8M parameters without an explicit combined four-stem system count.
-
-### B. Additional or undisclosed training data
+## B. Additional or undisclosed training data
 
 | System | Parameters | Training data | Avg | Vocals | Drums | Bass | Other |
 |---|---:|---|---:|---:|---:|---:|---:|
@@ -62,31 +41,22 @@ Parameter counts describe the complete system unless noted; `×` denotes separat
 | [Moises-Light + MoisesDB][moises-extra] | 4 × 5M | 86 HQ + 235 MoisesDB | 10.31 | 11.10 | 11.10 | 10.77 | 8.28 |
 | [SCNet-large + MoisesDB][scnet] | 41.2M | 100 HQ + 235 MoisesDB | 9.92 | 11.10 | 11.23 | 9.86 | 7.51 |
 
-For BS-RoFormer-SW, guitar and piano are summed into “other.” [Evaluation details and sources](docs/results.md).
+BS-RoFormer-SW was evaluated by us, folding guitar and piano into other.
 
-### C. 6-stem model (`gaborformer-6s`)
+## C. MoisesDB-30 · six stems
 
-**MoisesDB-30 · whole-track uSDR (dB, higher is better).** All three systems were evaluated by us on the same 30 held-out tracks, averaging each stem over tracks where it is present. [Training, evaluation, and per-track results](docs/results.md#6-stem-evaluation-moisesdb-30).
+Whole-track uSDR in dB on the same 30 tracks for all systems. We average each stem over tracks where it is present.
 
 | System | Parameters | Avg | Vocals | Drums | Bass | Guitar | Piano | Other |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | BS-RoFormer-SW | 174.7M | **9.39** | 11.53 | 13.93 | **12.96** | **7.57** | **6.69** | **3.69** |
-| **Gaborformer 6-stem** | **347.7M** | **8.76** | **11.85** | **14.22** | 12.90 | 6.84 | 4.14 | 2.61 |
+| **Gaborformer Amalgam 2P** | **541.8M** | **9.06** | **11.85** | **14.22** | 12.88 | 6.92 | 5.19 | 3.32 |
+| **Gaborformer 6-stem** | **347.7M** | 8.76 | **11.85** | **14.22** | 12.90 | 6.84 | 4.14 | 2.61 |
 | `htdemucs_6s` | 27.4M | 6.06 | 9.09 | 11.19 | 10.34 | 4.05 | 1.42 | 0.25 |
 
-The 6-stem model uses additional training data and has **696 MB** FP16 weights.
+[Evaluation protocol and benchmark files](docs/results.md#6-stem-evaluation-moisesdb-30).
 
-```bash
-gaborformer song.wav --model 6s --out separated-6s
-```
-
-## Keep experimenting
-
-**If you want to keep training or fine-tuning, use the provided `.pt` file: [4-stem](https://huggingface.co/sevagh/gaborformer/resolve/v1.0.0/gaborformer.pt) or [6-stem](https://huggingface.co/sevagh/gaborformer/resolve/v1.1.0/gaborformer-6s.pt).**
-
-- [Pretrained weights](weights/README.md): Hugging Face downloads, R2 mirror, and checksums.
-- [Architecture and training](docs/research.md): NSGT design, training recipe, fine-tuning, and compute budget.
-- [Development](docs/development.md): tests and reference-output verification.
+To keep training or fine-tune, use the single-model `.pt` checkpoint from the [weights page](weights/README.md).
 
 ## AI assistance
 
@@ -94,7 +64,7 @@ This project was developed with substantial AI coding assistance, including Anth
 
 ## License
 
-Code: [MIT](LICENSE). Pretrained weights: [non-commercial use only](weights/LICENSE) (4-stem trained exclusively on [MUSDB18-HQ](https://sigsep.github.io/datasets/musdb.html); 6-stem trained on MUSDB18-HQ, [MoisesDB](https://github.com/moises-ai/moises-db), MedleyDB, and additional multitrack/solo corpora).
+Code is [MIT](LICENSE). Weights are for [non-commercial use](weights/LICENSE).
 
 [dicose]: https://arxiv.org/html/2412.06965v2#S5.T2.4.1
 [bsrf]: https://arxiv.org/html/2309.02612

@@ -83,7 +83,7 @@ def test_six_stem_checkpoint_is_folded_for_four_stem_comparison(tmp_path, monkey
     separation = importlib.import_module("gaborformer.separate")
     model = SimpleNamespace(stems=STEMS_6, n_stems=6, length=64)
     result = torch.stack([torch.full((2, 64), float(i)) for i in range(6)])
-    monkeypatch.setattr(separation, "load_model", lambda *args: (model, {}))
+    monkeypatch.setattr(separation, "load_model", lambda *args, **kwargs: (model, {}))
     monkeypatch.setattr(separation, "separate", lambda *args, **kwargs: result)
     checkpoint = tmp_path / "six-stem.pt"
     checkpoint.write_bytes(b"fixture checkpoint")

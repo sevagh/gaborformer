@@ -79,7 +79,11 @@ def test_private_or_unpublished_repo_has_actionable_error(monkeypatch):
 def test_builtin_hashes_match_published_checksums():
     root = Path(__file__).resolve().parents[1]
     listed = dict(line.split()[::-1] for line in (root / "weights/SHA256SUMS").read_text().splitlines())
-    expected = {a["filename"]: a["sha256"] for a in (*pretrained.WEIGHTS.values(), *pretrained.WEIGHTS_6S.values())}
+    expected = {
+        artifact["filename"]: artifact["sha256"]
+        for model in ("4s", "6s", "amalgam-2p")
+        for artifact in pretrained.weight_release(model)[0].values()
+    }
     assert listed == expected
 
 

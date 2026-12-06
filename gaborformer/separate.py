@@ -1,21 +1,6 @@
-"""Full-track separation by overlap-adding fixed-length chunks, and loading released weights.
-
-    python -m gaborformer.separate song.wav [more.wav ...] [--weights /path/to/checkpoint] [--out separated]
-        [--precision bf16|fp16|fp32] [--overlap 0.5|0.75] [--compile] [--batch-size 8] [--cpu]
-
-writes <out>/<song>/{vocals,drums,bass,other}.wav at 44.1 kHz. Input is automatically resampled with SoXR when
-needed; mono is duplicated to stereo. The released FP16 weights are downloaded from Hugging Face and cached.
---weights accepts a local .safetensors file (fp32 or fp16 weights; fp16 is upcast to fp32 at load) or a training
-checkpoint (.pt). --offline requires cached weights or an explicit local file.
-
-Cost of the options, in forward passes per second of audio relative to the default (bf16 autocast, overlap 0.5):
-  --precision fp32   same passes, without CUDA autocast; the reference numerics
-  --precision fp16   same passes as bf16; for GPUs without bf16 (pre-Ampere)
-  --overlap 0.75     approximately 2x the passes (hop is a quarter chunk instead of half)
-  --compile          same passes, ~1.4x faster forward passes on an RTX 3090; first-run compilation adds ~7 s on the
-                     measured track. The disk cache persists across runs; best for long files or several files
-"""
+"""Load released checkpoints and separate full tracks into 44.1 kHz stereo stems."""
 import argparse
+from functools import partial
 import json
 import os
 
@@ -107,21 +92,54 @@ def load_model(path, device="cuda", compile=False):
     return model.to(device).eval(), ck
 
 
+def load_separator(path, device, *, precision=None, compile=False, batch_size=None, overlap=0.5, fast=False):
+    """Return a full-track callable, its stem names, and the resolved inference settings."""
+    from .amalgam.separator import AmalgamSeparator, is_amalgam
+
+    if is_amalgam(path):
+        precision = precision or "fp16"
+        batch_size = 4 if batch_size is None else batch_size
+        if compile and torch.device(device).type == "cuda":
+            os.environ["TORCHINDUCTOR_CACHE_DIR"] = compile_cache_dir()
+        model = AmalgamSeparator(path, device=device, precision=precision, compile_trunk=compile)
+        run_on_device = partial(model.separate, batch_size=batch_size, overlap=overlap, fast=fast)
+        if torch.device(device).type == "cuda" and precision == "fp8" and not model.models[0].fp8_active_mode:
+            precision = "fp16"
+    else:
+        if fast or precision == "fp8":
+            raise ValueError("--fast and --precision fp8 are available for Amalgam 2P only.")
+        precision = precision or "bf16"
+        batch_size = 8 if batch_size is None else batch_size
+        model, _ = load_model(path, device, compile=compile)
+        def run_on_device(mix):
+            return separate(model, mix.to(device), batch_size=batch_size, overlap=overlap, precision=precision)
+    settings = {
+        "precision": precision if torch.device(device).type == "cuda" else "fp32",
+        "chunk_samples": model.length,
+        "overlap": overlap,
+        "batch_size": batch_size,
+    }
+    if fast:
+        settings["pass2_overlap"] = 0.25
+    return run_on_device, getattr(model, "stems", STEMS), settings
+
+
 def main(argv=None):
     import soundfile as sf
     from .audio import read_audio
 
     p = argparse.ArgumentParser(description="Separate audio files into 4 stems (vocals, drums, bass, other) or 6 stems (+ guitar, piano).")
     p.add_argument("audio", nargs="+", help="mono or stereo audio; automatically resampled to 44.1 kHz")
-    p.add_argument("--model", choices=("4s", "6s"), default="4s", help="released model variant to download (default 4s; ignored when --weights is passed)")
-    p.add_argument("--weights", help="local .safetensors or .pt checkpoint; default: download the released FP16 weights (auto-detects 4 or 6 stems)")
+    p.add_argument("--model", choices=("4s", "6s", "amalgam-2p"), default="4s", help="released model to download (default: 4s)")
+    p.add_argument("--weights", help="local .safetensors or .pt checkpoint; overrides --model")
     p.add_argument("--offline", action="store_true", help="use only cached or local weights, without contacting Hugging Face")
     p.add_argument("--revision", help="Hugging Face revision to download; primarily for testing a private release")
     p.add_argument("--out", default="separated")
-    p.add_argument("--precision", choices=sorted(PRECISIONS), default="bf16", help="CUDA autocast dtype for the forward pass (default bf16)")
+    p.add_argument("--precision", choices=("bf16", "fp16", "fp32", "fp8"), help="CUDA compute precision (default: bf16 for single models, fp16 for Amalgam)")
     p.add_argument("--overlap", type=float, default=0.5, help="fraction of each chunk shared with its neighbour; 0.75 approximately doubles the forward passes")
     p.add_argument("--compile", action="store_true", help="torch.compile the transformers with a persistent disk cache; best for long files or multiple files")
-    p.add_argument("--batch-size", type=int, default=8, help="chunks per forward pass; lower it if the GPU runs out of memory")
+    p.add_argument("--batch-size", type=int, help="chunks per forward pass (defaults: 8 for single models, 4 for Amalgam)")
+    p.add_argument("--fast", action="store_true", help="Amalgam 2P only: use 25%% overlap on the second pass")
     p.add_argument("--cpu", action="store_true")
     a = p.parse_args(argv)
     names = [os.path.normcase(os.path.splitext(os.path.basename(path))[0]) for path in a.audio]
@@ -129,6 +147,10 @@ def main(argv=None):
         p.error("input filenames would share an output directory; run them separately with different --out paths")
     if a.weights and a.revision:
         p.error("--revision applies only to Hugging Face downloads; omit it when using --weights")
+    if not 0 <= a.overlap < 1 or (a.batch_size is not None and a.batch_size < 1):
+        p.error("overlap must be in [0, 1) and batch size must be positive")
+    if not a.weights and a.model != "amalgam-2p" and (a.fast or a.precision == "fp8"):
+        p.error("--fast and --precision fp8 require --model amalgam-2p or a local Amalgam bundle")
     if a.weights:
         if not os.path.isfile(a.weights):
             p.error(f"checkpoint not found: {a.weights}")
@@ -139,15 +161,18 @@ def main(argv=None):
         except RuntimeError as exc:
             p.error(str(exc))
     device = "cpu" if a.cpu or not torch.cuda.is_available() else "cuda"
-    model, _ = load_model(weights, device, compile=a.compile)
-    stem_names = getattr(model, "stems", STEMS)
+    try:
+        run, stem_names, _ = load_separator(weights, device, precision=a.precision, compile=a.compile,
+                                            batch_size=a.batch_size, overlap=a.overlap, fast=a.fast)
+    except (OSError, ValueError, RuntimeError) as exc:
+        p.error(str(exc))
     for path in a.audio:
         try:
             audio = read_audio(path)
         except (OSError, ValueError, RuntimeError) as exc:
             p.error(str(exc))
         mix = torch.from_numpy(audio.T.copy())
-        stems = separate(model, mix.to(device), batch_size=a.batch_size, overlap=a.overlap, precision=a.precision).cpu()
+        stems = run(mix).cpu()
         d = os.path.join(a.out, os.path.splitext(os.path.basename(path))[0])
         os.makedirs(d, exist_ok=True)
         for name, y in zip(stem_names, stems):

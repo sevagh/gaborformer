@@ -5,6 +5,8 @@
 !LICENSE
 !gaborformer/
 !gaborformer/*.py
+!gaborformer/amalgam/
+!gaborformer/amalgam/*.py
 !scripts/
 !scripts/__init__.py
 !scripts/listen.py

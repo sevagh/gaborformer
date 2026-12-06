@@ -2,9 +2,10 @@ FROM pytorch/pytorch:2.5.1-cuda12.4-cudnn9-runtime@sha256:c8268a92a69bd500f8be0e
 
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
     HF_HOME=/cache/huggingface XDG_CACHE_HOME=/cache \
+    TRITON_CACHE_DIR=/cache/triton \
     OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 
-RUN apt-get update && apt-get install -y --no-install-recommends git libsndfile1 ffmpeg \
+RUN apt-get update && apt-get install -y --no-install-recommends git libsndfile1 ffmpeg g++ \
     && rm -rf /var/lib/apt/lists/*
 
 # Keep upstream code and license notices, pinned independently of model weights.
@@ -18,6 +19,10 @@ RUN git clone https://github.com/Russell-Izadi-Bose/DiCoSe /opt/dicose \
 COPY scripts/docker-requirements.txt /opt/docker-requirements.txt
 RUN python -m pip install --no-cache-dir -r /opt/docker-requirements.txt \
     && python -m pip install --no-cache-dir --no-deps /opt/bs-roformer-infer
+
+# cuDNN's attention kernels load NVRTC by soname.
+RUN python -c 'from nvidia.cuda_nvrtc import lib; print(next(iter(lib.__path__)))' \
+    > /etc/ld.so.conf.d/cuda-nvrtc.conf && ldconfig
 
 WORKDIR /opt/gaborformer
 COPY pyproject.toml README.md LICENSE ./

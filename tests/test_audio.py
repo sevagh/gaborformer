@@ -59,9 +59,12 @@ def test_cli_preserves_pitch_duration_and_channels(tmp_path, monkeypatch, sample
 
 @pytest.mark.parametrize("offline", [False, True])
 def test_cli_resolves_default_checkpoint(tmp_path, monkeypatch, offline):
+    from safetensors.torch import save_file
+
     path = tmp_path / "song.wav"
     sf.write(path, np.zeros((441, 2), dtype="float32"), 44100)
     checkpoint = tmp_path / "cached.safetensors"
+    save_file({"placeholder": torch.zeros(1)}, checkpoint)
     calls = []
 
     def download(**kwargs):
