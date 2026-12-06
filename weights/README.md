@@ -12,11 +12,11 @@ Download the checkpoints from [Hugging Face](https://huggingface.co/sevagh/gabor
 
 ## 6-stem (vocals, drums, bass, guitar, piano, other)
 
-| File | Size | Hugging Face |
-|---|---:|---|
-| `gaborformer-6s-fp16.safetensors` | 696 MB | [Download](https://huggingface.co/sevagh/gaborformer/resolve/v1.1.0/gaborformer-6s-fp16.safetensors) |
-| `gaborformer-6s-fp32.safetensors` | 1.39 GB | [Download](https://huggingface.co/sevagh/gaborformer/resolve/v1.1.0/gaborformer-6s-fp32.safetensors) |
-| `gaborformer-6s.pt` | 1.39 GB | [Download](https://huggingface.co/sevagh/gaborformer/resolve/v1.1.0/gaborformer-6s.pt) |
+| File | Size | Hugging Face | R2 mirror |
+|---|---:|---|---|
+| `gaborformer-6s-fp16.safetensors` | 696 MB | [Download](https://huggingface.co/sevagh/gaborformer/resolve/v1.1.0/gaborformer-6s-fp16.safetensors) | [Download](https://gaborformer.sevag.xyz/gaborformer-6s-fp16.safetensors) |
+| `gaborformer-6s-fp32.safetensors` | 1.39 GB | [Download](https://huggingface.co/sevagh/gaborformer/resolve/v1.1.0/gaborformer-6s-fp32.safetensors) | [Download](https://gaborformer.sevag.xyz/gaborformer-6s-fp32.safetensors) |
+| `gaborformer-6s.pt` | 1.39 GB | [Download](https://huggingface.co/sevagh/gaborformer/resolve/v1.1.0/gaborformer-6s.pt) | [Download](https://gaborformer.sevag.xyz/gaborformer-6s.pt) |
 
 Use FP16 for inference, or FP32 / `.pt` for further training. Verify downloads against [SHA256SUMS](SHA256SUMS). All weights use the [non-commercial license](LICENSE).
 
