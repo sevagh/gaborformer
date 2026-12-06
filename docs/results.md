@@ -10,7 +10,9 @@ Gaborformer uses the standard 86 training / 14 validation split. The DiCoSe pape
 
 ## B. Additional or undisclosed training data
 
-Published comparison scores are linked from the README. We measured [BS-RoFormer-SW](../tests/results/bs-roformer-sw.json) with FP16, 588,800-sample chunks and 50% overlap, summing guitar and piano into other. The SDX'23 winner uses three stem-specific models and obtains other by subtraction. The Moises-Light + MoisesDB average is calculated from the four published stem scores.
+Published comparison scores are linked from the README. We measured [BS-RoFormer-SW](../tests/results/bs-roformer-sw.json) with FP16, 588,800-sample chunks and 50% overlap, summing guitar and piano into other. The SDX'23 winner uses three stem-specific models and obtains other by subtraction.
+
+[Gaborformer 6-stem](../tests/results/gaborformer-6s-musdb18hq.json) and [Amalgam 2P](../tests/results/gaborformer-amalgam-2p-musdb18hq.json) use the same 50 tracks and the same fold into other. The single-pass model uses BF16 with batch size 8. Amalgam 2P uses FP16 with batch size 4. Both use 8-second chunks at 50% overlap.
 
 ## Released-checkpoint validation
 

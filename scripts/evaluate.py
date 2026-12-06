@@ -1,7 +1,6 @@
-"""Evaluate weights on the MUSDB18-HQ test set: museval SDR (SiSEC 2018 protocol) and uSDR.
+"""Evaluate weights on the MUSDB18-HQ test set using BSSEval v4 Images SDR and uSDR.
 
-Separation runs on the GPU, museval (BSSEval v4, 1 s windows) on a pool of CPU workers (each in-flight full-length
-track costs ~6 GB of RAM). Reported, per stem and averaged over stems:
+Separation runs on the GPU and SDR scoring runs on CPU workers. Reported, per stem and averaged over stems:
   cSDR: median over tracks of each track's median over 1 s windows (the number papers quote),
   uSDR: mean over tracks of whole-track SDR (MDX 'new SDR', what training validates on).
 Per-track scores go to --out (JSON) for paired comparisons; each finished track is appended to <out>.partial.jsonl
@@ -21,18 +20,31 @@ import numpy as np
 import torch
 
 from gaborformer.data import list_tracks, load_track, musdb_root
-from gaborformer.model import STEMS
+from gaborformer.model import STEMS, STEMS_6
 from gaborformer.pretrained import sha256
-from gaborformer.separate import load_model, separate, usdr
+from gaborformer.separate import load_model, load_separator, separate, usdr
 
 WINDOW = HOP = 44100
 
 
 def bss_eval(refs, ests):
-    """refs, ests: (stems, channels, n) float32 numpy -> per-stem median SDR over 1 s windows."""
-    import museval
-    sdr, _, _, _ = museval.evaluate(refs.transpose(0, 2, 1), ests.transpose(0, 2, 1), win=WINDOW, hop=HOP)
-    return [float(np.nanmedian(s)) for s in sdr]
+    """Per-stem median BSSEval v4 Images SDR with fixed source order."""
+    from museval import metrics
+
+    refs, ests = refs.transpose(0, 2, 1), ests.transpose(0, 2, 1)
+    metrics.validate(refs, ests)
+    scores = []
+    for window in metrics.Framing(WINDOW, HOP, refs.shape[1]):
+        ref, est = refs[:, window], ests[:, window]
+        if metrics._any_source_silent(ref) or metrics._any_source_silent(est):
+            continue
+        # The fitted projections cancel in the sum of spatial, interference,
+        # and artifact errors for Images SDR. Padding contributes zero energy.
+        numerator = np.sum(ref.astype(np.float64)**2, axis=(1, 2))
+        denominator = np.sum((est.astype(np.float64) - ref)**2, axis=(1, 2))
+        with np.errstate(divide="ignore", invalid="ignore"):
+            scores.append(np.where(denominator == 0, np.inf, 10 * np.log10(numerator / denominator)))
+    return np.nanmedian(np.asarray(scores).reshape(-1, refs.shape[0]), axis=0).tolist()
 
 
 def evaluation_identity(weights, tracks, inference):
@@ -91,12 +103,13 @@ def main(argv=None):
     p.add_argument("weights")
     p.add_argument("--musdb", help="MUSDB18-HQ root; default $MUSDB_PATH")
     p.add_argument("--tracks", type=int, default=50)
-    p.add_argument("--workers", type=int, default=4, help="museval processes (~6 GB RAM each on full-length tracks)")
+    p.add_argument("--workers", type=int, default=4, help="CPU scoring processes")
     p.add_argument("--batch-size", type=int, default=8, help="chunks per forward pass; lower it if the GPU runs out of memory")
     p.add_argument("--out")
     p.add_argument("--precision", choices=("fp32", "bf16", "fp16"), default="bf16", help="CUDA autocast dtype for the forward pass (default bf16, the published setting)")
     p.add_argument("--overlap", type=float, default=0.5, help="chunk overlap fraction (0.5 default; 0.75 doubles the forward passes)")
     p.add_argument("--compile", action="store_true", help="torch.compile the transformers before evaluating")
+    p.add_argument("--fold-six-stem", action="store_true", help="sum guitar, piano, and other before four-stem scoring")
     a = p.parse_args(argv)
     if min(a.tracks, a.workers, a.batch_size) < 1:
         p.error("--tracks, --workers, and --batch-size must be positive")
@@ -104,6 +117,8 @@ def main(argv=None):
     if not tracks:
         p.error("no test tracks found")
     inference = {"precision": a.precision, "overlap": a.overlap, "compile": a.compile, "batch_size": a.batch_size}
+    if a.fold_six_stem:
+        inference["stem_mapping"] = {"other": ["guitar", "piano", "other"]}
     partial = a.out + ".partial.jsonl" if a.out else None
     identity = None
     res, pending = {}, {}
@@ -116,8 +131,19 @@ def main(argv=None):
         if res:
             print(f"resuming: {len(res)} tracks already scored in {partial}", flush=True)
 
-    model, ck = load_model(a.weights, compile=a.compile)
-    print(f"{ck['cfg']['frontend']} / {ck['cfg']['bands']} bands, step {ck.get('step')}", flush=True)
+    if a.fold_six_stem:
+        run, stems, settings = load_separator(a.weights, "cuda", precision=a.precision, compile=a.compile,
+                                              batch_size=a.batch_size, overlap=a.overlap)
+        if stems != STEMS_6:
+            p.error("--fold-six-stem requires a six-stem checkpoint")
+        ck = {"cfg": {"stems": stems, "length": settings["chunk_samples"]}}
+    else:
+        model, ck = load_model(a.weights, compile=a.compile)
+        if getattr(model, "stems", STEMS) != STEMS:
+            p.error("use --fold-six-stem for six-stem checkpoints")
+
+        def run(mix):
+            return separate(model, mix.cuda(), batch_size=a.batch_size, overlap=a.overlap, precision=a.precision)
     print(f"inference: precision {a.precision}, overlap {a.overlap}, compile {a.compile}, batch {a.batch_size}", flush=True)
 
     def collect(name):
@@ -135,7 +161,10 @@ def main(argv=None):
             if name in res:
                 continue
             mix, stems = load_track(path)
-            est = separate(model, mix.cuda(), batch_size=a.batch_size, overlap=a.overlap, precision=a.precision).cpu()
+            est = run(mix)
+            if a.fold_six_stem:
+                est = torch.cat((est[:3], est[3:].sum(dim=0, keepdim=True)))
+            est = est.cpu()
             res[name] = {"usdr": usdr(stems, est).tolist()}
             pending[name] = pool.submit(bss_eval, stems.numpy(), est.numpy())
             del mix, stems, est

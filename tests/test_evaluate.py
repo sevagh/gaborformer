@@ -1,9 +1,26 @@
 """Partial evaluations must never be relabeled as a different benchmark run."""
 import json
 
+import numpy as np
 import pytest
 
 from scripts import evaluate
+
+
+def test_images_sdr_matches_museval_with_silent_windows(monkeypatch):
+    import museval
+
+    monkeypatch.setattr(evaluate, "WINDOW", 1024)
+    monkeypatch.setattr(evaluate, "HOP", 1024)
+    rng = np.random.default_rng(9)
+    refs = rng.normal(size=(4, 2, 4 * evaluate.WINDOW + 7)).astype("float32")
+    estimates = (0.9 * refs + 0.1 * refs.sum(axis=0)).astype("float32")
+    refs[2, :, 1024:2048] = 0
+    estimates[0, :, 2048:3072] = 0
+    sdr, *_ = museval.evaluate(refs.transpose(0, 2, 1), estimates.transpose(0, 2, 1),
+                               win=evaluate.WINDOW, hop=evaluate.HOP)
+    np.testing.assert_allclose(evaluate.bss_eval(refs, estimates), np.nanmedian(sdr, axis=1),
+                               atol=1e-10, rtol=0)
 
 
 @pytest.fixture

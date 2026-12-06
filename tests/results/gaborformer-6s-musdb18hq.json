@@ -1,0 +1,1122 @@
+{
+  "checkpoint": "gaborformer-6s-fp16.safetensors",
+  "cfg": {
+    "stems": [
+      "vocals",
+      "drums",
+      "bass",
+      "guitar",
+      "piano",
+      "other"
+    ],
+    "length": 352800
+  },
+  "step": null,
+  "inference": {
+    "precision": "bf16",
+    "overlap": 0.5,
+    "compile": false,
+    "batch_size": 8,
+    "stem_mapping": {
+      "other": [
+        "guitar",
+        "piano",
+        "other"
+      ]
+    }
+  },
+  "evaluation": {
+    "version": 1,
+    "checkpoint_sha256": "da03aaf3f9b96aa3638edc80efc6a5ab6835ef73404e34e153cfac99f9c99715",
+    "inference": {
+      "precision": "bf16",
+      "overlap": 0.5,
+      "compile": false,
+      "batch_size": 8,
+      "stem_mapping": {
+        "other": [
+          "guitar",
+          "piano",
+          "other"
+        ]
+      }
+    },
+    "metric": {
+      "name": "BSSEval v4",
+      "museval_version": "0.4.1",
+      "window_samples": 44100,
+      "hop_samples": 44100,
+      "aggregation": "median windows, median tracks, mean stems"
+    },
+    "tracks": {
+      "AM Contra - Heart Peripheral": {
+        "mixture": "e0d5207f304fb466f8a93ce79011c8c52439476b64c34818c0944df65f4c9ede",
+        "vocals": "d05062ec975e05a3be5f84d2f968e229f18f84e3f04292087fbef21729364896",
+        "drums": "9c0bd187963c7a2a3aa05f5b53958c0c0d674f108aba1297ac28db40ed459d3b",
+        "bass": "e2718b2dc5c6be44a2931689747fb91dd616eb11c72489c0c009a7e53b8bef3b",
+        "other": "373257d1b86b8f92c494af6b9c88ac67ab40bbeb7e7e41f507d6353afc752a5f"
+      },
+      "Al James - Schoolboy Facination": {
+        "mixture": "8eac63b82f0ed1acfed9d4f4eec6c51faa3b5d508aa7f4aca0e0cd0a5e0d7ad1",
+        "vocals": "e712e0261ea8472ab677452db285beba2dba3963fd952c61f5ec4dc53b633388",
+        "drums": "413d90a9bf6467de1d041a78422eb8a232571a735e69d9fe68c52a1d2af2a096",
+        "bass": "8b6fa70fe625df4de8565b1e91d29a5effc614d4d56a671f2c6d3addbf089bce",
+        "other": "f03f5cae59e30a177e7ba12583f99adc009045ee92889bcb911b4021422b8d81"
+      },
+      "Angels In Amplifiers - I'm Alright": {
+        "mixture": "1126a4879c35744358724819e79bf2593ff505aa96349f43ac4e203b7da45cd5",
+        "vocals": "a76f249fb2f7cfdb9adb70baa5eda78c55d18ad6efee9e77fe61f4df8b7db9e1",
+        "drums": "5befaf49a26c006973ae5d59e35fca625b9a342ec191e72db9795ab46d9fa120",
+        "bass": "67936e9f80c84afb4fb95c0970cb98590410098ece49c056a6bfecd18949dc6c",
+        "other": "8c55d2e3e31bc255897e4a2811caeab2a2df8b08883ec16a1959535173f218e4"
+      },
+      "Arise - Run Run Run": {
+        "mixture": "9b2a529d07461e18dd346f2754a28b4cb4abe2579c98306d858e2a1c771855c5",
+        "vocals": "f004989f051460987ef1701a41ea90cee395f5df12c549c0e609af520f2cc006",
+        "drums": "f99ca8c31331ab0f497cac1cc54fcff5cc8182e22ffe612d038cfc7a092df467",
+        "bass": "b13d63d3347402d44203f7d530223272a331407ceb33e8e7ba6ff1e631db5ea6",
+        "other": "fac17591140e8d31ed27d3abac67abf6cbae0cc55c5d01d35d9ed4420beefcdf"
+      },
+      "BKS - Bulldozer": {
+        "mixture": "00ef8577951712e10a402a1eeda6a274449b30b479e28698742d5d8097a51682",
+        "vocals": "66e2e833723f960e70acc20a6e411c631dc26267c08e636bcadedbaa3d3a47de",
+        "drums": "f9a63b428f714dd021f473e16cf4ff9c5e5ddf5d74db8e641199c327abcdcc74",
+        "bass": "2205940b7c1c256291bac324f849600665941d7b54ae57dffa04330dbc6f2da9",
+        "other": "24bb0f1cddf4e587e25f3b135da7bff3591b7ba0294a45e3f23c3b9eaf5525df"
+      },
+      "BKS - Too Much": {
+        "mixture": "6cff57b76182fcce9c221d9892272afafc8c68f723c3971e1b43fe42ca1ddd6e",
+        "vocals": "5b612971d4f30e756d8d280429fa4f5f63e999ab225223d6ecf59839532f2475",
+        "drums": "11edccd972e024e342b7d808da72bce1ffa7a08f3c8d7e73a8ebefe564e6e85e",
+        "bass": "97573053cea48049d2dbd84a2f9a35fb75e34f11b54e7542f972ee8fda9282cd",
+        "other": "2270d0b02c727bc55f6b4c2ae7b8842014a0b4a42655fd5014ec244121e8f224"
+      },
+      "Ben Carrigan - We'll Talk About It All Tonight": {
+        "mixture": "77b4e32bbd35b6130898d970dc38796017762ad093b7e6d286615642353014b2",
+        "vocals": "715118e4d4bd87f8bdc9b9f728d50bc9f2b7e8cfe483f00c2ab9ff76736c0c6a",
+        "drums": "576f2ca86205caf139584063d77b271c2c7e94b798fe72454993cabde33609c8",
+        "bass": "06adfa989a71641fbd33dc58666a54e88fdc031d7cfc4bae25c3a3989b1840ad",
+        "other": "30be41eb6ef68ebc99cdeb8cc5f42b114c7e9e1d29ab073a3de55047390b1e07"
+      },
+      "Bobby Nobody - Stitch Up": {
+        "mixture": "92f86f571e8d31f0c3fb766dc5038d9da14cde12f117d4c5687f11c7552ad964",
+        "vocals": "a35cc8c462167345653f540802f24f96bcdc5c7909ccc4b06597c8afca016e7c",
+        "drums": "bed61cc746a93108fc558159f6a565c240e05729c4e2a677ef075599d7d91b2e",
+        "bass": "5744dbd83205b261fdf31f72412af35168e4ba54f43596852ef646816271f8a5",
+        "other": "e22e84aebcceb6fe8bc5c0a515fc008640825ebd2e76b5c87cd3afb340ecd4c4"
+      },
+      "Buitraker - Revo X": {
+        "mixture": "e2a0ce99f994519a1598908fb112520c94a3be63ecbf5a87c74953abc098b6c6",
+        "vocals": "57fdbcbe3b10b6f03cc926f270d3096d787d2c008696df0f9ee630e61af3309f",
+        "drums": "5a5d6a73009b3d327b4b4ea043e61114a88bcba7030cb9ad15cbbe91ab73ec94",
+        "bass": "e058d4d0ecd9f427621f42e1e2207bab66296f2ae48a77608039cda31d48396a",
+        "other": "ace6376056ce82071250c89c24f2b5da01462ab97f634e960f5cdf3da94faf3f"
+      },
+      "Carlos Gonzalez - A Place For Us": {
+        "mixture": "4d5692701e9bfcdeffa144e34c0829f26ec815713882bbc7ca15c05a0d055963",
+        "vocals": "c749b7312c50039c06c2e4498bab5daa3f2eddd80319309ae963e5dba3eead87",
+        "drums": "8053bbc708e7cf3fd239af05a4e653688a22669fd8dc61231db8a052b1ad1cef",
+        "bass": "73011059e9d140b45bc5f8d1aeb023c3ef5c4288c7f8936362b021e71ecf1302",
+        "other": "a91fd90c6f96e09fa36f2028d45514fff53caeed7ea96e53f2ff67a7eec3a544"
+      },
+      "Cristina Vane - So Easy": {
+        "mixture": "a3f7e4be7b79942b6552fba38ef77bf2b7e954c41b6e979c832d1ad1cabfcc2e",
+        "vocals": "83a22f0ef22c13ad3e278b7edf924647cb006b7d064d95ebbc5530ad4265919d",
+        "drums": "5c4490ee29e7a12c12a1122ab55dab704c12e1df5a95c403d429f1ebf009f4bd",
+        "bass": "5c906848db674ba7445c7e4fb07179f26cfa5a5f97d118cc490d727c4d2f7236",
+        "other": "489ffef7e2b59fb3aa08a9bab2fa776e4fedb89dba3e8e662cb20885569d01c2"
+      },
+      "Detsky Sad - Walkie Talkie": {
+        "mixture": "90b76c224cd7cc75aa7f98082c8ec6fc5556d77f17fd83dc63e43c0f09941442",
+        "vocals": "716b485d458df2057377ebfb7a1672078f1ab149c7dd66b833e66e70e3aba3ab",
+        "drums": "b09abaef02204723af80f9220b62cbf17ab6912d92189a73580a0f89c96e062d",
+        "bass": "2e140d006f96d86e532e2041ad62cf82b83983998a00ac3fb8782aff21742fbb",
+        "other": "8c6d3505d9bd9a09378710ccca0c0be9cdd9a12e8196ef7bfca0fd49e4536893"
+      },
+      "Enda Reilly - Cur An Long Ag Seol": {
+        "mixture": "6e230726fcbfe9e0c5334ba62af17761d596df391be8dfafa8cfce2e42591000",
+        "vocals": "89c1410c939483971b9f810df7f7800f2e796202e8d823996aaac22894ec154d",
+        "drums": "ff2c8081508b1f045417ec627f0bfc89932f43b3419e9e5821cd16e5038d2137",
+        "bass": "e3fa4b680745a3412cb68d232e68bed56d02cee1d56ca169e423f03ab7556143",
+        "other": "bb136f0986d91b2b3e43f059fa8da7f7d40eeba74c8f967a73ee8e1624ca93c1"
+      },
+      "Forkupines - Semantics": {
+        "mixture": "602738a839bd904da8c46c19e1730a94a28b3fc808948f1920dd1a6159e03586",
+        "vocals": "acd3ed23b77bd68d6baa68ac76290864cc813ecff9d17cede1b1f920ba68e050",
+        "drums": "1149ab5f5b5a8a677b4565ae2a0b377ee549709b7b4d15ba2727c379d7e47f27",
+        "bass": "6126be64fb58503df61db9d684fdd8196bc3380f34fb13f9630c40e812df2cca",
+        "other": "dfeaad29e50ab9ca94088c78edbf9143e779aa4cc5e028d0ae122ab293b74af0"
+      },
+      "Georgia Wonder - Siren": {
+        "mixture": "8d71f08a8e1b87724982a0d447ce82c12ce2c006db5d1d013f0c785aaa1a0ac3",
+        "vocals": "548e1f5cabb21d3a3bdadc55f03ed7bd75840fe50ae13611753bc269fa834027",
+        "drums": "c0c83c5375deaef67cc1610e140b22f63110a3c3bb70f44b91c17ee7e3af030c",
+        "bass": "2a6f2c2c011e3170eaaf3e8a99ac946478bbf82e6a9424c5a46fee28d5546620",
+        "other": "637487b1fd23360e37d24d511afabf700b9e28ccf3287372eec4cf6206047d14"
+      },
+      "Girls Under Glass - We Feel Alright": {
+        "mixture": "ee4365990bb21c36e3fa401d02b7e254a45e66f6012966518951f4859d74716a",
+        "vocals": "4e618fed29814088940c07c8a3598f6c1789fea611dcfafcb1686bbc90b385fa",
+        "drums": "6e5abf13fc10de0b1d89e7866d9eb643412486f550b2994c3f2d6220585a8383",
+        "bass": "efe1dd5695988ea8bd7ac1d35a461b3646487b778a646f4b871c794f28f702d0",
+        "other": "c70175b0df722bd5b9448cd46c3f75d84329f4cb3f656279dc6a391bf59e2c52"
+      },
+      "Hollow Ground - Ill Fate": {
+        "mixture": "1f0e425d0771a1c5f70daae96bfcdc424026c4519099ed7c974d7aac31c826ff",
+        "vocals": "98c9fe4fe6e618ac618c6784eff7ca4abdbef6b7e41647c57ec1d756097590c7",
+        "drums": "7d893e2485677028b0468d0be8e428458cfe0fd4975d0d8089c31fceb15f15b2",
+        "bass": "9699956eee2e585a8e19de35b009cf7068e9259c720276b40041eab9bd103861",
+        "other": "47f12b536add8ee71399e3a500e95ca5a8e88339833ac2b5ef69b89b72f03963"
+      },
+      "James Elder & Mark M Thompson - The English Actor": {
+        "mixture": "6a843be15e5f1c8fca85f343b50703ff0e0a2d614fcaf52f9a42e5a3071749df",
+        "vocals": "e57e9cdba4385aa0c1832f5dc791bbdd2aceb157269a29730404f82b2f48cddd",
+        "drums": "cbe24fc89ec932869161f4063f2375cecacf3832e594bf3578e204fc8de8448d",
+        "bass": "9b738ff56cfe36dc9f9596800d7e785663fc5f3e22461a8e01f27d7447d3ed4e",
+        "other": "f2581cfd7e993908653376a5db704029e8ea9bb642892173d6b0c5b8783eb1b4"
+      },
+      "Juliet's Rescue - Heartbeats": {
+        "mixture": "12bfe1edfcca5e9a6dfc34c75342f736fd8c54b63aab33271d425176a74150d5",
+        "vocals": "45205101055962a47194964a8c6657d086a7b381d364438f1ef7978a1de494a9",
+        "drums": "51c60339f45784d4114bae684bd3cb885dccc13b1a10f1003b68ff9509c61657",
+        "bass": "155f6cafc48a5b3483ba3cb7643cb4260a423e65c3a86068a4cadbad2e16f967",
+        "other": "ca122d9387fa0eea04067e0af017fa532d9fed77b0f66aac2c3bdfc3ebd1d763"
+      },
+      "Little Chicago's Finest - My Own": {
+        "mixture": "ac00824544d7c84c1751727e7925baac4b7782ce3b3a17b2d0c8948158c32532",
+        "vocals": "80591f0d614866375c4b7a62d1c655807f4996ec525ef5cbb9a58f873de1a9fb",
+        "drums": "436c16a7d58696ad56e470f78c38a19097216c0bbd2df7a81e529b5de799aea4",
+        "bass": "e7abecc555e8a9f23f61d20f324fd1849d5f7cb710b3e2d8dabb8c44005c4cd0",
+        "other": "324f1a0d2daf056d58e1f125d0a7402ed4f31d565e8b1955bbe2d8c5b9888944"
+      },
+      "Louis Cressy Band - Good Time": {
+        "mixture": "841f0ae493c0e3d9fbba9878dda54ed1901b997294ba3575cd101159a5619916",
+        "vocals": "30463004efb12d6d46e9831371b3bf436840c940f69e7c91cea56e4ad9fbcd79",
+        "drums": "4c1dce3f229f3c3c036f8e64e165d5fe2860a206b7b3e5057d2a30a09289c417",
+        "bass": "e95acfc41d74cc648c3a16ada47d672fc467b4937e4dcf841ce81636748e2a16",
+        "other": "6490131a0bde6793fa0210155c23136fbc61255b80d849358af0e20ab5625d81"
+      },
+      "Lyndsey Ollard - Catching Up": {
+        "mixture": "34fff6aff1c019111a9c71029ed346081815f4381b10316756c1a82d89189645",
+        "vocals": "250fe4d2bd3fd6ba9df9fa78ef3ff05994d5932462fcc1ee4adea7a7556b0895",
+        "drums": "f27df7cc79318b0711e45b4951636a57b8ec33b796bd9b9b752593bcd1032756",
+        "bass": "d2382d47b2dc3f72a0d828ce75f2c208d891e3214e951c7cdfd478e580d53b7b",
+        "other": "7fff8a8418f19d35d44a3385f76c949e0ddb3851f9a8245ef2e393e5b170792c"
+      },
+      "M.E.R.C. Music - Knockout": {
+        "mixture": "11c44a219a4740c397e68c0b1904704a1eca7feffbd14e9d55aba6fb577c426e",
+        "vocals": "4bb1af319093e821e15b53a90fb8199608d856cebb53a0f0d35a5529215f4fa7",
+        "drums": "f7a95c3c1f2916349f3ac2012c9b9ed709b31fac9af9b86278139e3ef200b196",
+        "bass": "d673d79fb567e1535f2809a886b73f19efef0186293ef27f4e173dc0274c5ecf",
+        "other": "0ff94c398aaed0c0ceb7b947a4a0ce155c1c169d89bac6a675dbddf617ede9b1"
+      },
+      "Moosmusic - Big Dummy Shake": {
+        "mixture": "3eb94886944c87eaf2f3e69cfd9f1fea15fc033903eb6c67a2979fb419e309bd",
+        "vocals": "cd5b00a85d3effcc79aa60d935b677428373316d9e740fa707ae7e2a21fd79c5",
+        "drums": "e4dc2c39bf08f3320bd8d4037b519ce198ea951748d8e54effe708a31d100873",
+        "bass": "54736b6ab3bdb9b2b9b33a939227f9ed0caaae1f89e5747a164fc75cc3514c38",
+        "other": "fd40d1b2ff86fed3aa44bb02ac30faf77f23b1ee5db06a339a28c4c4636bb46d"
+      },
+      "Motor Tapes - Shore": {
+        "mixture": "61e9c1e9902c76ac617c66761f24d9657e4eba939ca0ea491ac6c1b96b52fc59",
+        "vocals": "53ef7a7ebaba9aba9187e9dc7b997911fff2d15f206e07fe1eb269ca228cd59d",
+        "drums": "e59c4b90931747ae2d03e15a07c79964cb27cba2a85884c346ccaf5c52bb0974",
+        "bass": "63d46f8c791cf07959584e07951a752f50a0125eed9e256748eb88be2dcc6a11",
+        "other": "7e526c144c4915863ac35c6b52c55c09ad6741e2aa249270f3a3fc413b8ba679"
+      },
+      "Mu - Too Bright": {
+        "mixture": "fe0ba2601cd6068ea0fb26c7d40a0a6193d38763ce98bde889792ffa683cf2e8",
+        "vocals": "d22e9d7736ebd035c3f2c601cd12379d4a3c49252a8fe23e9abb5e3d8aeae600",
+        "drums": "ccf5d386c549fd80e669c18942798e95cbb5e06a4860e225c4c3b59202fbb2d1",
+        "bass": "5c880e21d3037f837ecb598d171a3dd092eb510b92b3570643e3fb55238a00bd",
+        "other": "10f0433ffc807b6898694f7eb3c62341117abebeda886941e090ec960598c4cb"
+      },
+      "Nerve 9 - Pray For The Rain": {
+        "mixture": "3a2f1d2a85bc74a30589bc5d6af5cd90ff7b3ed4c85bb79a6c51efb3c552f1dd",
+        "vocals": "ce19d8c14764680e01b2c9b49dead2d4531376281c9d20c079bc9964a49b11ec",
+        "drums": "04524d41528cf4d336de53520eb1b1da282f2d312c777ebdc96fce12c8423766",
+        "bass": "bed8b907bab21cf4a627026bae69b21a2829928d37273551dab14d640008d36f",
+        "other": "67ef35ecdbc54fa1e4d719d211540fbc0b410d8503710b0107ebcf87d48c6459"
+      },
+      "PR - Happy Daze": {
+        "mixture": "d1d91337c3add297854e74bd1c31309dea5cfe608fd79d563695aa9a9f5f165a",
+        "vocals": "3c1147cbdffa80b4a5dddc3e2d32498342559a829d2f122dd6a94d2b9f8670cf",
+        "drums": "de0f25526af9333f493008ba8251ec552db6c94b02a9dcfd9ee2bdbe71cf8620",
+        "bass": "8ddd4829236a56e1b679cb0c8044f68b35540e18d98df37e11766e561963b708",
+        "other": "a1365910a3e941de720d56d5feb910c9c16420a13926413644e4afa33b76b79e"
+      },
+      "PR - Oh No": {
+        "mixture": "2fdde4af052f91a0de57f0d7e8d665af4ca1e861e7c70416f93b36b8ab1e56be",
+        "vocals": "7da04d55bb6e690ea819ff89e199141fc6e8a0f5e62adfc2d4c7cbebbbce91a3",
+        "drums": "9d49a1037d2293647ceaa3311a818ad881291686ed4ca724da693b8af6d1c350",
+        "bass": "ab9f862bf971d2df7110c168376362387c6fc20c320d68670592f794067afeee",
+        "other": "136fc33bf429a158015a6fd1a488eda1712fe79e24de769605a64cce76e96a27"
+      },
+      "Punkdisco - Oral Hygiene": {
+        "mixture": "733fa7f639be998916ae8481e70cd6b62581a9f65aa696e1373cdeba26603ea7",
+        "vocals": "5e7c3c205d00e55cc40657c6a23e115b509ea9f65e8dc0c3892fccd9c667ae39",
+        "drums": "d68b32a9f2187543cea9bff85e1c37fa82e3b382e7972b3ae5240520a9701859",
+        "bass": "09d6a00acf3716f56517af89f01c2d3a26c00ffd21eb7136b7635e8853d21d6f",
+        "other": "ebc8fc28d5f6c7a15db614c07cedc7bb91148689d6635ef90d16ef31b1917dfa"
+      },
+      "Raft Monk - Tiring": {
+        "mixture": "2d456e656ae01f50719513339ea27ea4ace5109cb30e8073b3601ed9c2f8e9d3",
+        "vocals": "df9e1ef0f2b07fc65c009125e907a06e5a12bbec078297beafa2a56b0fcc66ab",
+        "drums": "dbf192aa8b153a41e58ca30578242a2cdde50c0a9b2aee59acccb8353446159c",
+        "bass": "450e66058e19e0ef1a84caf2ceefaa86c6771117ab6951fb82f51a7412019427",
+        "other": "3f6cf3573a1b57c5c960c14c2f54079b0b97a69e4285650b96acd42245c0ea74"
+      },
+      "Sambasevam Shanmugam - Kaathaadi": {
+        "mixture": "a95b16d9618b62864b8efbd05d9daf97a3a1bef3a55e2092be91089a095f5385",
+        "vocals": "9aa27993a1d6758c01f9a61256a067128495ee973bc2b747983048df3a82230f",
+        "drums": "dff256f4bc988dc8c6e1f84785fad4856eedc896da812cf9f8dd97085dd84baa",
+        "bass": "58d12e453524c0f4e1d47e2f406f31fc8fa96653df2f0e5ba7167d2c175d9f8b",
+        "other": "b53856e1ceaf26cb033b067f580c756cdeb75524a10944680a78c8ac15aa7f59"
+      },
+      "Secretariat - Borderline": {
+        "mixture": "808f6f3258c9ed9ad505f67b5f2492f192cefdbbed516a05d1914f075967d3c0",
+        "vocals": "48d2c3e0fdc06471d0c3e26f012f03acc81eabbdb13c4e92337578b3c6dfd20d",
+        "drums": "b34609ab8507a227f3d4477dc40f0c76030645b7238b0cb177bf40ace1668d5e",
+        "bass": "9a966d4fb63a1307cada1e5d03049d21c821b388b52728a2fcd386ce82330878",
+        "other": "343f827f1603fa10043c6e08be84b947ce8f2f13403ae5ae3deff84411ee9cfa"
+      },
+      "Secretariat - Over The Top": {
+        "mixture": "de684cfaa35abbf9795054eddf2ce5d4c62dddd5a53bf83b626f85a8d16f80db",
+        "vocals": "d09933653976131ca3ae257225b2b58495461e51b5f0cf162772774bcbaad5ff",
+        "drums": "442b7f7b59e5f3bdd47aa946a6a2afdc641f8f6d55360625be5d66d982427504",
+        "bass": "5fc54133cf05f8bcc9a74f9fe0059040061fd72c765790e43bdc5366f06a2167",
+        "other": "d5926c8e0bc17c1e7153c8ea0e2aaddce5946812372c4032c445293d4c67d4b4"
+      },
+      "Side Effects Project - Sing With Me": {
+        "mixture": "edae7ebcff6b3ba3a3a01d71bb21d7a67833685b1fc749f275141709e736b3a2",
+        "vocals": "cacfcad173eb1ad6e4f6fccd520587c6026ec4597c5a3e305897e63183099f6a",
+        "drums": "59be334d050c4d6cd890661d6abbfc67966891a145704bbad521468048feab62",
+        "bass": "9e11cba2d856be0adbd3e3cb9ba81cf724c0e0e2dc13e21f390b42d6765c7cfd",
+        "other": "dab0cad4d8c3baee00f5ddca58022e84d9e6cf921b37a3af0de92d7b5271a569"
+      },
+      "Signe Jakobsen - What Have You Done To Me": {
+        "mixture": "50cfe9a5b056bc6ba95f4e9416c2f3158350b854171a65403034e0b559279cf5",
+        "vocals": "d6d6994100b62eb22d9fd337d9ff3f96d3c3bc460ee15297452b06a05391dd9b",
+        "drums": "636b8808519ebbb422d2f487212e08742aeb93952645092ca9353407dc1c901c",
+        "bass": "55393e5b35a28310fce0fb6f49645c2a4c1f3164f0c3c152b9d5adfe36afd1bc",
+        "other": "3a02711b6ba773878b53a45f5390c52124c598a7b85e8eb59d857117a7d660a7"
+      },
+      "Skelpolu - Resurrection": {
+        "mixture": "cc1e097be9d78aaf630f0663020fc48287fadb1e696975d77295b8eb14166ff9",
+        "vocals": "2d041d6f662e49ac1b57a64b236b8543db082c2f173fbc1ba8ffb489dc866d93",
+        "drums": "730e08ca4f9c10623bb472a45cbb36f016b9d219b1dc25b0191be2f7e128a0b8",
+        "bass": "2aa578c4b1333d0da6de5d0c4ab4983fef0a441d0e4f4c1abbcb5d7ecfe6eea8",
+        "other": "582564d31a939ea5948f27075a0f9b98edb6dd1f62898e3f0cb6edf330919e30"
+      },
+      "Speak Softly - Broken Man": {
+        "mixture": "dead16d822d950b39e659680df1570a0b2aa5f0e856edb504b1559b4e942d3de",
+        "vocals": "d178d987d8d1047c0f1f4ef2ce0f9f1b2465e5bdf41bc148d4dfe47bef144625",
+        "drums": "2f6abc9bca11aa304a93463e9f773d64bcf3e6661650cab35f3f970920327734",
+        "bass": "43a4a08d980e6c8c7e30b56fa972d12a058ca135aa6268d3c4b07ba775b4e097",
+        "other": "3ff40b8a86751afd0456138ae00de55dc1f001658d3d2a1bbdb8919b7ea619f8"
+      },
+      "Speak Softly - Like Horses": {
+        "mixture": "fb3f97407001dfb48266476ea9dcc4b8ed00fb244b8edc6c758ef37c4bb36668",
+        "vocals": "f481e78c27ec6799b2a63fbb04e8c7afd9815df9cb832a0ca19aa26eebdc3d8c",
+        "drums": "23bbca04838e54b90a5417ab9ff9415807243e041ac6d7f8d0796fb049db48e9",
+        "bass": "2c9ce07a89b6a6778de73331306a2ec4e03916cbd393550b63ca89dabfc053a6",
+        "other": "f187f616bb960815c0ffdcaaaeb4e57c786da7bc7ad4b13459ecc48e1c4ecdf9"
+      },
+      "The Doppler Shift - Atrophy": {
+        "mixture": "96528e34ddef71212397adb632f27e09ddf84e13713e26f1029b46fb74f4cd7d",
+        "vocals": "01d141ef0d5007ac77dc255d4b9062cd70d193bd74c9372eae04473530b64d01",
+        "drums": "aa5009292ead0888169781a0d03ce1ba29749db4c23ca52ded887deed4e01789",
+        "bass": "60ff473e30c1a92fcf8d5e01131cee9b14c34b4a0d983d5596493e2e0bddd43a",
+        "other": "4529c1e6b2d26db81974384671731f9fff787ecc46d8e3a0d06790b7012f931d"
+      },
+      "The Easton Ellises (Baumi) - SDRNR": {
+        "mixture": "515de086b55032e247686f7c66a35b7ffacd36339fca4690a4e443e8a35aa3b8",
+        "vocals": "94239775b165e11402be16cf25b3167f4d5dc18d9420e8c9c2c2786aa1d920c3",
+        "drums": "bd7b1e3783ee9310564a2d76e6b87e15958e0f4b333274b39391378fe42539a3",
+        "bass": "e794024e1c0dcaa92c77fe4ac031e7fe742c147730ee3071a02e14c955c7918b",
+        "other": "97f54f7fa7eb81c9a67cc24f227a5e29b2f0caaa6fc6ba08a1101bb6dbb47084"
+      },
+      "The Easton Ellises - Falcon 69": {
+        "mixture": "999ad32bd3cef63f320e750c70158693aa80bda240c9efa0f6b6f9e7d36a472c",
+        "vocals": "c348f1e58d09a3357bebc01cc220118739bb6fb295aa081a15f68abc5433ffae",
+        "drums": "8da7c63d6e9b3014dc08eac01e3702f8d8dc29f048e7677284cda02598b0bad7",
+        "bass": "4e2fff28350baf07a87d5e1861d35abf856eb7706f2ce8e5254274aa225ba1cc",
+        "other": "9f3ce870c3368d53f9452b805c0636157afc4c430a07d78dee18133238f474f8"
+      },
+      "The Long Wait - Dark Horses": {
+        "mixture": "dc893a1c99dbb0b985fdb2594b4f42cf97b050e1a7ea135d970d80a31696087a",
+        "vocals": "02bc0bdc0c6504c9be727e373c33f4f5e225022a3d378122442ff62f38ec2305",
+        "drums": "81e0285af3a777fb315af6f7aa252c9e7c1e2b6844d3b20df9feea6f7333dd98",
+        "bass": "54aed4171888e1470b4a84ca6819bd63136d66668918a48c3c74f522f40e6275",
+        "other": "b2a404496d64c2a39bc1b6c45a22a5ec796f3ad41a9d0a56a1c46ac2de213661"
+      },
+      "The Mountaineering Club - Mallory": {
+        "mixture": "a0e97316302362efb0869a94dc5bcb7a8cbdfe18a71308488fb6fd70e8dd517d",
+        "vocals": "02300c330f0fa0cd054a1ff0250935e07c09d673bcb441ce7b9d4226f3320b6c",
+        "drums": "a2f5c83c5615811b4ae0f74c32ba65c1375b4c595230591197bb89195ef5239b",
+        "bass": "35169cf1dea496a7a9aa4aa77d6ee27fb4806f40a2fc710797c2fc30f338c1d4",
+        "other": "ef224eba6d699ce12b7c2492443a7301ea13d508e19adc7d4773b88ed58aebbc"
+      },
+      "The Sunshine Garcia Band - For I Am The Moon": {
+        "mixture": "69f8d3536397436b230e19c0006565ae5559b09efbb1892abddf360914e17904",
+        "vocals": "51173c8c9ba5d31f48949baf91e99001f7141bb13626a972189406649518c80f",
+        "drums": "7e632ed5dc3ea1d189fb3a974a49e5b6a23fe924ffe511fa231c22a61b428b04",
+        "bass": "399ee72ca7c097f428a05b5223fcf76228f7cb151c068d164c2b37a53b79bac4",
+        "other": "588ef538c59cf08d3883b9947b8a97deff5655c260c3537dff7fef995c4d83a2"
+      },
+      "Timboz - Pony": {
+        "mixture": "b8848708156fc26a8cb7f772530df8838ec92704902baafdf77e6c8603772b5c",
+        "vocals": "a1b056c92146edd73d43f86bf7242a711ff45f9298a6b051edbccc98054116e4",
+        "drums": "881c0480809370f214c4274bc4332b6742b6b4e002e42b977fbdc9d790475c23",
+        "bass": "d0d5202159697aec991142a05be36039c66112aa09a4fed72a71c16e8b6232c8",
+        "other": "4ee5369d1e7d95fc5ec3a91d2fdb85de90493879ab6a62f4cf2099ded8b91957"
+      },
+      "Tom McKenzie - Directions": {
+        "mixture": "77f9e18708a523cf42abc910118fbd7cc46c7cc1f221a1a0344d22a5f2d149ec",
+        "vocals": "57d09425e7b2468ffe6bb5f4e6724d6aed317052895674e4ebc63e68c5b2eeb2",
+        "drums": "e6ad76b331d7f4c8e13c4b4a5896f81e8b3b4f08796a08cfed7f23d1f39a1af1",
+        "bass": "b6988c2558a2aca370518d7ca10e6c2b6d57fc7b62abf4f2579665ea0ee17d7c",
+        "other": "60e45df51993886a06d70d03f9c847f91a960a4f0cd0ddf2755f31d44be35846"
+      },
+      "Triviul feat. The Fiend - Widow": {
+        "mixture": "a64e654843e55efcb7863e65bce88fca2cb93f456ce4886bdf4c485912b2444f",
+        "vocals": "bf52ed178dd57124972ebd4172965a1ab328c7088a9005e936acb5f770dd4623",
+        "drums": "6b557fbe20c5a4094e5ca313f7e3e9b86ff38098b7213a364f9cfa7860a44aa8",
+        "bass": "45c030fff97726dc55ffa8bcfb5e40cc9f6ca914f50c6598426e322b2e08bd59",
+        "other": "ce7bd02024aa63e80aacdb3cbee1ebac133ce15d9023ab2b2c910e6048612702"
+      },
+      "We Fell From The Sky - Not You": {
+        "mixture": "f27e821d148ca393a0711b39b70628b496263dc676ebdf1e62927d6389b118bb",
+        "vocals": "2e381834d4cc5f4d39f17a7cee8191bc82cfe546a09a65fe8b3c891e742c8d0b",
+        "drums": "d63de567fc869da26533c9c368935a5c08a1db0c2f479c58fdea98d4a796f017",
+        "bass": "63d1daa71d306783d2d5a8a209c6aeea29d09e9b61e9408a414b5956599fe14a",
+        "other": "dfa964da28f68ee8fd688adb9d45fc7b6536e6d4a0488e87eccae04fc88cab1c"
+      },
+      "Zeno - Signs": {
+        "mixture": "28272111962b03b8c01d895e76536331c4b72377779543a7f1e61a921dbe63e4",
+        "vocals": "bdd294b9fda96db2e38822eadfa76d4bbc5336d959d5f9d927a3c9d905b1aa96",
+        "drums": "c0397385b7533a4fc1f48ffa5e7002989f23a94b7f116249ceffe9a0c39956f9",
+        "bass": "cc77cfe9932e7c4b3ac27b8a40e60159944750e7255635e8c954148dfd6b135e",
+        "other": "660750d3544bc18e7eb710da9c88950f4e8f24533ed4528da3bd40a304ce6d02"
+      }
+    }
+  },
+  "summary": {
+    "csdr": {
+      "vocals": 12.259360378523569,
+      "drums": 12.968672387523052,
+      "bass": 12.338701169912866,
+      "other": 9.654449298824964
+    },
+    "csdr_avg": 11.805295808696114,
+    "usdr": {
+      "vocals": 12.321827193960276,
+      "drums": 13.022724325052177,
+      "bass": 10.591947819310287,
+      "other": 8.643422971973894
+    },
+    "usdr_avg": 11.14498057757416
+  },
+  "tracks": {
+    "AM Contra - Heart Peripheral": {
+      "usdr": [
+        14.422425820504277,
+        12.42996027332429,
+        -0.32592190494525375,
+        1.3772481818496853
+      ],
+      "csdr": [
+        13.396939800377808,
+        12.39840526118903,
+        -1.7439271661483948,
+        0.5100790879735091
+      ]
+    },
+    "Al James - Schoolboy Facination": {
+      "usdr": [
+        11.774726926796486,
+        8.661300425607998,
+        13.072942957250039,
+        6.505364334163117
+      ],
+      "csdr": [
+        12.24815930182591,
+        9.240706822173877,
+        13.572300461885963,
+        7.677938312942922
+      ]
+    },
+    "Angels In Amplifiers - I'm Alright": {
+      "usdr": [
+        14.926800632400797,
+        10.488188861936054,
+        11.6789173946234,
+        11.23717882472037
+      ],
+      "csdr": [
+        13.787094970402842,
+        10.684360678112014,
+        12.39858734164809,
+        11.313993692180858
+      ]
+    },
+    "Arise - Run Run Run": {
+      "usdr": [
+        18.872452227197513,
+        7.826981089239091,
+        0.8753699028791023,
+        0.7386906521870601
+      ],
+      "csdr": [
+        17.33023167869384,
+        9.876039495684982,
+        0.4466500366922681,
+        0.693505625306493
+      ]
+    },
+    "BKS - Bulldozer": {
+      "usdr": [
+        12.65749079883407,
+        14.5155429470449,
+        12.595349562989567,
+        9.237685416658532
+      ],
+      "csdr": [
+        7.946712999717058,
+        15.416793315004838,
+        12.570871400096769,
+        10.093922410400857
+      ]
+    },
+    "BKS - Too Much": {
+      "usdr": [
+        15.95884559450598,
+        13.3319126045223,
+        16.34559550223201,
+        9.936204011621598
+      ],
+      "csdr": [
+        15.73427174378116,
+        12.843884000409021,
+        17.423438189840407,
+        9.639209012153778
+      ]
+    },
+    "Ben Carrigan - We'll Talk About It All Tonight": {
+      "usdr": [
+        9.74053713175019,
+        12.46963887104378,
+        14.81226380891821,
+        9.645087073218804
+      ],
+      "csdr": [
+        9.10772941306297,
+        12.444315990792132,
+        14.740276043105723,
+        8.947800413618538
+      ]
+    },
+    "Bobby Nobody - Stitch Up": {
+      "usdr": [
+        14.490844137057744,
+        10.801300419996664,
+        12.528887890707573,
+        10.289270951577292
+      ],
+      "csdr": [
+        14.194000420728607,
+        11.364796739608416,
+        14.262678785339176,
+        10.0359278005158
+      ]
+    },
+    "Buitraker - Revo X": {
+      "usdr": [
+        9.308496119045138,
+        16.636963098705138,
+        13.043783521933435,
+        9.645788086061028
+      ],
+      "csdr": [
+        9.711229892699272,
+        17.042937808961934,
+        13.434500786777932,
+        9.669689585496151
+      ]
+    },
+    "Carlos Gonzalez - A Place For Us": {
+      "usdr": [
+        10.914529149136703,
+        9.58122321672501,
+        5.30138393164105,
+        9.326111974995083
+      ],
+      "csdr": [
+        10.479633308032142,
+        8.534581684213334,
+        1.1541731553677979,
+        10.579985646807042
+      ]
+    },
+    "Cristina Vane - So Easy": {
+      "usdr": [
+        15.804207190986377,
+        17.395149467459444,
+        9.834071439386973,
+        9.17764935758132
+      ],
+      "csdr": [
+        16.030468702731994,
+        17.38819299008538,
+        10.854519615434427,
+        9.231848047954617
+      ]
+    },
+    "Detsky Sad - Walkie Talkie": {
+      "usdr": [
+        8.481736008838102,
+        8.112407068769134,
+        9.531469628932939,
+        4.3643361731913
+      ],
+      "csdr": [
+        14.055153533724042,
+        15.648123876122995,
+        9.065272458551725,
+        6.495530254253284
+      ]
+    },
+    "Enda Reilly - Cur An Long Ag Seol": {
+      "usdr": [
+        20.07049808698113,
+        17.819063280686244,
+        15.76711217540318,
+        15.640022509500772
+      ],
+      "csdr": [
+        19.539803946121438,
+        19.928046774224512,
+        15.318184947732053,
+        16.65100967820826
+      ]
+    },
+    "Forkupines - Semantics": {
+      "usdr": [
+        10.345805826020598,
+        14.271621947113575,
+        9.244662781177292,
+        8.077865384686508
+      ],
+      "csdr": [
+        9.195560674863728,
+        13.106888586186022,
+        9.852253475598353,
+        7.823507885451659
+      ]
+    },
+    "Georgia Wonder - Siren": {
+      "usdr": [
+        8.525268795659816,
+        13.916794092375369,
+        15.304528279595896,
+        9.330782642944163
+      ],
+      "csdr": [
+        9.661704436188138,
+        13.969300715304275,
+        14.06241701876911,
+        8.499023073514529
+      ]
+    },
+    "Girls Under Glass - We Feel Alright": {
+      "usdr": [
+        8.239947267938119,
+        11.790378959318401,
+        2.4050792576467552,
+        2.5513671358271353
+      ],
+      "csdr": [
+        7.263227884357612,
+        12.300458307799754,
+        1.5170600178490732,
+        3.0215883539448365
+      ]
+    },
+    "Hollow Ground - Ill Fate": {
+      "usdr": [
+        9.239508089308092,
+        9.367231943698775,
+        3.8901951940661994,
+        8.018434106040493
+      ],
+      "csdr": [
+        9.009302775103123,
+        9.289617692755527,
+        5.76057738108833,
+        7.404885576058122
+      ]
+    },
+    "James Elder & Mark M Thompson - The English Actor": {
+      "usdr": [
+        9.22886726066721,
+        13.027614428738811,
+        9.887826918598773,
+        8.69200039937552
+      ],
+      "csdr": [
+        9.200164845843492,
+        10.8743623315902,
+        9.483307065511386,
+        10.000398819639752
+      ]
+    },
+    "Juliet's Rescue - Heartbeats": {
+      "usdr": [
+        12.704545839185704,
+        17.863102730888855,
+        4.568672674196511,
+        8.717781372077212
+      ],
+      "csdr": [
+        12.270561455221229,
+        21.29978693941175,
+        7.087308518023255,
+        8.7914566366095
+      ]
+    },
+    "Little Chicago's Finest - My Own": {
+      "usdr": [
+        18.629706502480097,
+        24.248987035328923,
+        22.16753442534292,
+        11.834093060730497
+      ],
+      "csdr": [
+        18.765598403361242,
+        24.17538087475492,
+        23.138891576694178,
+        11.828113944518126
+      ]
+    },
+    "Louis Cressy Band - Good Time": {
+      "usdr": [
+        14.590332232833322,
+        12.020986581772037,
+        14.645948077630814,
+        12.44091467845854
+      ],
+      "csdr": [
+        14.095323028860786,
+        13.529491181506735,
+        14.967507686048503,
+        13.117938745388305
+      ]
+    },
+    "Lyndsey Ollard - Catching Up": {
+      "usdr": [
+        19.55287002807841,
+        12.419261323948847,
+        14.672687433734446,
+        11.486385192671573
+      ],
+      "csdr": [
+        17.40777949408863,
+        11.509904108725236,
+        15.108766640121857,
+        11.809930703973029
+      ]
+    },
+    "M.E.R.C. Music - Knockout": {
+      "usdr": [
+        14.552274530865098,
+        14.553958196253006,
+        14.418760224000726,
+        10.670431847875324
+      ],
+      "csdr": [
+        14.075251184135706,
+        15.070194768842235,
+        16.83675582999889,
+        10.782304452538344
+      ]
+    },
+    "Moosmusic - Big Dummy Shake": {
+      "usdr": [
+        14.559213542144654,
+        14.976159459998769,
+        12.26676944226032,
+        11.011941501611336
+      ],
+      "csdr": [
+        14.92488905019715,
+        16.366047264717796,
+        13.428643721722516,
+        11.10276821870665
+      ]
+    },
+    "Motor Tapes - Shore": {
+      "usdr": [
+        11.0049615539386,
+        14.02187080432747,
+        17.618601719069524,
+        12.897455778065183
+      ],
+      "csdr": [
+        9.436830690011211,
+        13.815904188440424,
+        17.54029209199823,
+        15.463711267784603
+      ]
+    },
+    "Mu - Too Bright": {
+      "usdr": [
+        14.533396881258954,
+        17.09730974126233,
+        1.2174109975716976,
+        5.656712702485265
+      ],
+      "csdr": [
+        17.096359566205265,
+        20.305394736389637,
+        16.455841534783897,
+        11.703607457907735
+      ]
+    },
+    "Nerve 9 - Pray For The Rain": {
+      "usdr": [
+        13.383858736196188,
+        16.209862014620786,
+        11.464326657554928,
+        11.914789244964767
+      ],
+      "csdr": [
+        12.193189051718559,
+        16.42998251609317,
+        12.27881499817764,
+        12.72158951930835
+      ]
+    },
+    "PR - Happy Daze": {
+      "usdr": [
+        0.011408719327249704,
+        10.125575971116449,
+        0.0007507699287223965,
+        10.617051106133506
+      ],
+      "csdr": [
+        -0.0021288341408226656,
+        9.32417289908204,
+        0.0006071694683387354,
+        9.384987687012561
+      ]
+    },
+    "PR - Oh No": {
+      "usdr": [
+        1.2720120226629652,
+        8.116441630239844,
+        5.773099000824697,
+        1.672273360365766
+      ],
+      "csdr": [
+        0.06994131256875422,
+        8.142581908354504,
+        6.833322146664704,
+        0.6063664172770049
+      ]
+    },
+    "Punkdisco - Oral Hygiene": {
+      "usdr": [
+        11.948974061649842,
+        6.380398239579263,
+        2.8369920589516666,
+        -4.535756818492968
+      ],
+      "csdr": [
+        13.7997127428715,
+        8.960999110745085,
+        0.16402517567219063,
+        -5.829907365060261
+      ]
+    },
+    "Raft Monk - Tiring": {
+      "usdr": [
+        9.248408489715317,
+        11.131344217618519,
+        10.894642635129015,
+        8.090698031243853
+      ],
+      "csdr": [
+        9.065513534304484,
+        11.22135290043881,
+        11.402083606527642,
+        7.263636774786411
+      ]
+    },
+    "Sambasevam Shanmugam - Kaathaadi": {
+      "usdr": [
+        19.331557777043898,
+        8.640335519266937,
+        15.874202450665527,
+        12.735553792268728
+      ],
+      "csdr": [
+        19.232899731030955,
+        13.082340539342823,
+        19.366268907773716,
+        11.482917602763747
+      ]
+    },
+    "Secretariat - Borderline": {
+      "usdr": [
+        13.201734575058513,
+        9.715490240963797,
+        7.212930770223788,
+        11.733588731040738
+      ],
+      "csdr": [
+        11.726728494799936,
+        8.864382037701093,
+        8.130512647849056,
+        11.222142485294222
+      ]
+    },
+    "Secretariat - Over The Top": {
+      "usdr": [
+        13.163150740537946,
+        11.980858663779541,
+        14.427330480250816,
+        10.939356686004702
+      ],
+      "csdr": [
+        12.023791460026814,
+        11.59428189490697,
+        14.08210030430433,
+        9.5243299865486
+      ]
+    },
+    "Side Effects Project - Sing With Me": {
+      "usdr": [
+        16.77513389654187,
+        18.330451975478084,
+        17.509268579792394,
+        5.092918187496886
+      ],
+      "csdr": [
+        18.396870029822942,
+        19.693641483251334,
+        19.382839598000484,
+        6.196548964095037
+      ]
+    },
+    "Signe Jakobsen - What Have You Done To Me": {
+      "usdr": [
+        14.703711806396422,
+        8.343670595970117,
+        5.206739528861028,
+        8.240862586901406
+      ],
+      "csdr": [
+        14.730202077528457,
+        7.52019339010634,
+        5.262161494736568,
+        9.591208543082411
+      ]
+    },
+    "Skelpolu - Resurrection": {
+      "usdr": [
+        1.5613811787504515,
+        16.05563935417703,
+        15.443852684890167,
+        7.013106286407858
+      ],
+      "csdr": [
+        0.07142387160279545,
+        12.972732884029456,
+        11.839462762317314,
+        4.166466473682288
+      ]
+    },
+    "Speak Softly - Broken Man": {
+      "usdr": [
+        12.151866432849136,
+        16.38562082045435,
+        17.266513869865815,
+        12.252368305266682
+      ],
+      "csdr": [
+        10.602725766576874,
+        15.457090560882762,
+        18.509542908800647,
+        12.88661375063661
+      ]
+    },
+    "Speak Softly - Like Horses": {
+      "usdr": [
+        12.115383431774697,
+        13.71903051486558,
+        20.153556400243545,
+        11.006644031882022
+      ],
+      "csdr": [
+        11.313921726051273,
+        12.899360143036123,
+        23.514617531098715,
+        11.549565082278233
+      ]
+    },
+    "The Doppler Shift - Atrophy": {
+      "usdr": [
+        13.476492742714496,
+        16.14512242665019,
+        9.176986632891834,
+        11.119802726384755
+      ],
+      "csdr": [
+        11.320782406624879,
+        15.28526945140688,
+        9.045878343447765,
+        14.320960343231564
+      ]
+    },
+    "The Easton Ellises (Baumi) - SDRNR": {
+      "usdr": [
+        9.33148664214376,
+        12.199718830147482,
+        8.123430239022952,
+        4.858238318449237
+      ],
+      "csdr": [
+        5.6294805082521995,
+        13.163831503087469,
+        4.9703952238810265,
+        6.5025355202603485
+      ]
+    },
+    "The Easton Ellises - Falcon 69": {
+      "usdr": [
+        8.272792639153877,
+        11.879370019153958,
+        7.801037478868963,
+        5.619371183344159
+      ],
+      "csdr": [
+        8.565366766476766,
+        12.276753085804216,
+        9.826273900502722,
+        6.318922709046929
+      ]
+    },
+    "The Long Wait - Dark Horses": {
+      "usdr": [
+        14.280390559809351,
+        13.021616572848618,
+        12.195136363664005,
+        11.014982806989607
+      ],
+      "csdr": [
+        13.914951583074114,
+        12.964611891016647,
+        12.887767235847631,
+        10.868317349284434
+      ]
+    },
+    "The Mountaineering Club - Mallory": {
+      "usdr": [
+        15.136940420731849,
+        16.13859067911711,
+        12.94801012349943,
+        9.157592244870708
+      ],
+      "csdr": [
+        15.06171317939566,
+        16.13114179654805,
+        12.544987659039435,
+        6.5571636458629925
+      ]
+    },
+    "The Sunshine Garcia Band - For I Am The Moon": {
+      "usdr": [
+        17.048726920128072,
+        12.71658394471621,
+        13.71378529124752,
+        9.719702803197677
+      ],
+      "csdr": [
+        17.288035363488035,
+        14.603425443300786,
+        15.512924913983106,
+        9.992474639906213
+      ]
+    },
+    "Timboz - Pony": {
+      "usdr": [
+        6.545136730329526,
+        7.486924606235007,
+        5.597858432596311,
+        10.416819079356296
+      ],
+      "csdr": [
+        5.809349900982401,
+        7.408835535412409,
+        5.536627400190481,
+        10.533470792472578
+      ]
+    },
+    "Tom McKenzie - Directions": {
+      "usdr": [
+        15.187928660159017,
+        20.302174836471295,
+        11.02270291041493,
+        8.62279622435744
+      ],
+      "csdr": [
+        13.169166163921691,
+        20.145041096664063,
+        11.296786939590909,
+        7.577313241304413
+      ]
+    },
+    "Triviul feat. The Fiend - Widow": {
+      "usdr": [
+        12.723953907435842,
+        10.460328871853765,
+        17.37964778860984,
+        6.894655901439948
+      ],
+      "csdr": [
+        13.400992141635363,
+        10.878831806430913,
+        17.20264739658406,
+        7.319895685627589
+      ]
+    },
+    "We Fell From The Sky - Not You": {
+      "usdr": [
+        8.930005173414747,
+        13.655181664709133,
+        6.074128599372985,
+        10.693887191384658
+      ],
+      "csdr": [
+        8.695825219545718,
+        13.936630540550189,
+        6.654945486096178,
+        10.445403864954674
+      ]
+    },
+    "Zeno - Signs": {
+      "usdr": [
+        13.158635259075236,
+        12.35097517249037,
+        4.130557981299489,
+        8.773043237261449
+      ],
+      "csdr": [
+        12.3417002513485,
+        12.429444142222422,
+        5.971102907381828,
+        9.74763270872953
+      ]
+    }
+  }
+}

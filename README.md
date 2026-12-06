@@ -36,12 +36,12 @@ Tables A and B use cSDR in dB on the 50-track MUSDB18-HQ test set. [Sources and 
 | System | Parameters | Training data | Avg | Vocals | Drums | Bass | Other |
 |---|---:|---|---:|---:|---:|---:|---:|
 | [BS-RoFormer L=12, SDX'23 winner][bsrf] | 3 × 93.4M | HQ + 450 train / 50 validation | 11.99 | 12.72 | 12.91 | 13.32 | 9.01 |
+| [**Gaborformer Amalgam 2P**](tests/results/gaborformer-amalgam-2p-musdb18hq.json) | 541.8M | HQ + extra data | 11.81 | 12.26 | 12.98 | 12.34 | 9.67 |
+| [**Gaborformer 6-stem**](tests/results/gaborformer-6s-musdb18hq.json) | 347.7M | HQ + extra data | 11.81 | 12.26 | 12.97 | 12.34 | 9.65 |
 | [BS-RoFormer-SW](tests/results/bs-roformer-sw.json) | 174.7M | Not disclosed | 11.80 | 11.98 | 13.28 | 12.24 | 9.72 |
 | *Gaborformer* | *266.6M* | *86 HQ songs only* | *11.46* | *12.05* | *12.18* | *12.27* | *9.34* |
-| [Moises-Light + MoisesDB][moises-extra] | 4 × 5M | 86 HQ + 235 MoisesDB | 10.31 | 11.10 | 11.10 | 10.77 | 8.28 |
-| [SCNet-large + MoisesDB][scnet] | 41.2M | 100 HQ + 235 MoisesDB | 9.92 | 11.10 | 11.23 | 9.86 | 7.51 |
 
-BS-RoFormer-SW was evaluated by us, folding guitar and piano into other.
+We evaluated BS-RoFormer-SW and both six-stem Gaborformer models, folding guitar and piano into other.
 
 ## C. MoisesDB-30 · six stems
 
@@ -70,9 +70,7 @@ Code is [MIT](LICENSE). Weights are for [non-commercial use](weights/LICENSE).
 [bsrf]: https://arxiv.org/html/2309.02612
 [mel]: https://arxiv.org/html/2310.01809#S1.T1.2
 [moises]: https://arxiv.org/html/2510.06785v1#S5.T4.2.1
-[moises-extra]: https://arxiv.org/html/2510.06785v1#S5.T5
 [sfc]: https://arxiv.org/html/2602.08671#S5.T1.9.1
-[scnet]: https://arxiv.org/html/2401.13276#S4.T2.1
 [xumx-paper]: https://arxiv.org/abs/2112.05509
 [nsgt-paper]: https://doi.org/10.1016/j.cam.2011.09.011
 [slicq-paper]: https://doi.org/10.1109/TASL.2012.2234114
